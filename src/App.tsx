@@ -16,6 +16,7 @@ import { LeaderboardScreen } from './components/screens/LeaderboardScreen';
 import { AchievementsScreen } from './components/screens/AchievementsScreen';
 import { DailyChallengeScreen } from './components/screens/DailyChallengeScreen';
 import { SettingsScreen } from './components/screens/SettingsScreen';
+import { CareerScreen } from './components/screens/CareerScreen';
 
 export default function App() {
   const {
@@ -128,6 +129,7 @@ export default function App() {
       {currentScreen === 'LEADERBOARD' && <LeaderboardScreen />}
       {currentScreen === 'ACHIEVEMENTS' && <AchievementsScreen />}
       {currentScreen === 'DAILY_CHALLENGE' && <DailyChallengeScreen />}
+      {currentScreen === 'CAREER' && <CareerScreen />}
       {currentScreen === 'SETTINGS' && <SettingsScreen />}
     </div>
   );
