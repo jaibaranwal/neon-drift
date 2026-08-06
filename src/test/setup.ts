@@ -2,11 +2,18 @@ import '@testing-library/jest-dom';
 
 // Mock Web Audio API for unit tests in jsdom environment
 if (typeof window !== 'undefined') {
+  const createParamMock = (initial = 0) => ({
+    value: initial,
+    setValueAtTime: () => {},
+    exponentialRampToValueAtTime: () => {},
+    linearRampToValueAtTime: () => {},
+  });
+
   window.AudioContext = window.AudioContext || (class MockAudioContext {
     createOscillator() {
       return {
         type: 'sine',
-        frequency: { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {}, linearRampToValueAtTime: () => {} },
+        frequency: createParamMock(440),
         connect: () => {},
         start: () => {},
         stop: () => {},
@@ -15,7 +22,7 @@ if (typeof window !== 'undefined') {
     }
     createGain() {
       return {
-        gain: { value: 1, setValueAtTime: () => {}, linearRampToValueAtTime: () => {} },
+        gain: createParamMock(1),
         connect: () => {},
         disconnect: () => {},
       };
@@ -23,7 +30,8 @@ if (typeof window !== 'undefined') {
     createBiquadFilter() {
       return {
         type: 'lowpass',
-        frequency: { setValueAtTime: () => {}, linearRampToValueAtTime: () => {} },
+        frequency: createParamMock(1000),
+        Q: createParamMock(1),
         connect: () => {},
         disconnect: () => {},
       };
@@ -44,6 +52,7 @@ if (typeof window !== 'undefined') {
     }
     destination = {};
     currentTime = 0;
+    sampleRate = 44100;
     state = 'running';
     resume = async () => {};
     suspend = async () => {};
