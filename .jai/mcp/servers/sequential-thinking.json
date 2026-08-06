@@ -1,0 +1,39 @@
+{
+  "$schema": "../server.schema.json",
+  "id": "sequential-thinking",
+  "name": "Sequential Thinking MCP Server",
+  "version": "1.0.0",
+  "description": "Provides dynamic, multi-step problem decomposition, hypothesis testing, and architectural trade-off evaluation.",
+  "category": "sequential-thinking",
+  "transport": "stdio",
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+  "env": {},
+  "capabilities": [
+    "stepwise-reasoning",
+    "hypothesis-branching",
+    "tradeoff-analysis"
+  ],
+  "permissions": {
+    "level": "read-only",
+    "human_approval_required": false
+  },
+  "availability": "active",
+  "priority": 75,
+  "tools": [
+    {
+      "name": "sequentialthinking",
+      "description": "Analyze complex problems step-by-step with dynamic hypothesis branching.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["thought", "thoughtNumber", "totalThoughts", "nextThoughtNeeded"],
+        "properties": {
+          "thought": { "type": "string" },
+          "thoughtNumber": { "type": "integer" },
+          "totalThoughts": { "type": "integer" },
+          "nextThoughtNeeded": { "type": "boolean" }
+        }
+      }
+    }
+  ]
+}

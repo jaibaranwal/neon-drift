@@ -1,0 +1,86 @@
+{
+  "$schema": "../../template.schema.json",
+  "metadata": {
+    "id": "backend-node-express",
+    "name": "Backend Node Express Starter",
+    "version": "1.0.0",
+    "description": "Minimal Node.js + Express + TypeScript REST API starter blueprint.",
+    "category": "backend",
+    "language": "typescript",
+    "framework": "express",
+    "author": "{{author}}",
+    "license": "{{license}}"
+  },
+  "variables": [
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": true,
+      "description": "Name of target project and package identifier"
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "required": false,
+      "default": "JAI AI Developer",
+      "description": "Author or organization name"
+    },
+    {
+      "name": "package_manager",
+      "type": "string",
+      "required": false,
+      "default": "npm",
+      "description": "Target package manager"
+    },
+    {
+      "name": "framework",
+      "type": "string",
+      "required": false,
+      "default": "express",
+      "description": "Backend framework"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "default": "typescript",
+      "description": "Programming language"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "required": false,
+      "default": "MIT",
+      "description": "Open source license"
+    }
+  ],
+  "folders": [
+    "src",
+    "src/routes",
+    "src/controllers"
+  ],
+  "files": [
+    { "path": "README.md", "description": "Project documentation", "is_template": true },
+    { "path": "package.json", "description": "Package manifest", "is_template": true },
+    { "path": "src/index.ts", "description": "Server entry point", "is_template": true },
+    { "path": "src/routes/health.ts", "description": "Healthcheck route", "is_template": true }
+  ],
+  "requirements": {
+    "node_version": ">=18.0.0",
+    "package_manager": "npm"
+  },
+  "dependencies": {
+    "core": {
+      "express": "^4.19.2"
+    },
+    "dev": {
+      "@types/express": "^4.17.21",
+      "@types/node": "^20.14.9",
+      "typescript": "^5.4.5"
+    }
+  },
+  "post_scaffold": [
+    "npm install",
+    "git init"
+  ]
+}

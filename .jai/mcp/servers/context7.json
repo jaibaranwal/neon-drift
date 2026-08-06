@@ -1,0 +1,37 @@
+{
+  "$schema": "../server.schema.json",
+  "id": "context7",
+  "name": "Context7 MCP Server",
+  "version": "1.0.0",
+  "description": "Provides documentation lookup, codebase knowledge retrieval, and semantic search integration.",
+  "category": "context7",
+  "transport": "stdio",
+  "command": "npx",
+  "args": ["-y", "@context7/mcp-server"],
+  "env": {},
+  "capabilities": [
+    "doc-lookup",
+    "semantic-search",
+    "api-reference-extraction"
+  ],
+  "permissions": {
+    "level": "read-only",
+    "human_approval_required": false
+  },
+  "availability": "active",
+  "priority": 80,
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Search documentation library for specific framework or library patterns.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": { "type": "string" },
+          "library": { "type": "string" }
+        }
+      }
+    }
+  ]
+}

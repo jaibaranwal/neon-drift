@@ -1,0 +1,89 @@
+{
+  "$schema": "../../template.schema.json",
+  "metadata": {
+    "id": "fullstack-nextjs",
+    "name": "Fullstack Next.js Starter",
+    "version": "1.0.0",
+    "description": "Minimal Next.js (App Router) + TypeScript fullstack application starter blueprint.",
+    "category": "fullstack",
+    "language": "typescript",
+    "framework": "nextjs",
+    "author": "{{author}}",
+    "license": "{{license}}"
+  },
+  "variables": [
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": true,
+      "description": "Name of target project and package identifier"
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "required": false,
+      "default": "JAI AI Developer",
+      "description": "Author or organization name"
+    },
+    {
+      "name": "package_manager",
+      "type": "string",
+      "required": false,
+      "default": "npm",
+      "description": "Target package manager"
+    },
+    {
+      "name": "framework",
+      "type": "string",
+      "required": false,
+      "default": "nextjs",
+      "description": "Fullstack framework"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "default": "typescript",
+      "description": "Programming language"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "required": false,
+      "default": "MIT",
+      "description": "Open source license"
+    }
+  ],
+  "folders": [
+    "app",
+    "app/api",
+    "components"
+  ],
+  "files": [
+    { "path": "README.md", "description": "Project documentation", "is_template": true },
+    { "path": "package.json", "description": "Package manifest", "is_template": true },
+    { "path": "app/page.tsx", "description": "Home page component", "is_template": true },
+    { "path": "app/layout.tsx", "description": "Root layout component", "is_template": true }
+  ],
+  "requirements": {
+    "node_version": ">=18.17.0",
+    "package_manager": "npm"
+  },
+  "dependencies": {
+    "core": {
+      "next": "^14.2.4",
+      "react": "^18.3.1",
+      "react-dom": "^18.3.1"
+    },
+    "dev": {
+      "@types/node": "^20.14.9",
+      "@types/react": "^18.3.3",
+      "@types/react-dom": "^18.3.0",
+      "typescript": "^5.4.5"
+    }
+  },
+  "post_scaffold": [
+    "npm install",
+    "git init"
+  ]
+}

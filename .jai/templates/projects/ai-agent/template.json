@@ -1,0 +1,85 @@
+{
+  "$schema": "../../template.schema.json",
+  "metadata": {
+    "id": "ai-agent",
+    "name": "AI Agent & MCP Server Starter",
+    "version": "1.0.0",
+    "description": "Minimal Autonomous AI Agent and Model Context Protocol (MCP) server starter blueprint.",
+    "category": "ai",
+    "language": "typescript",
+    "framework": "mcp-sdk",
+    "author": "{{author}}",
+    "license": "{{license}}"
+  },
+  "variables": [
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": true,
+      "description": "Name of target project and package identifier"
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "required": false,
+      "default": "JAI AI Developer",
+      "description": "Author or organization name"
+    },
+    {
+      "name": "package_manager",
+      "type": "string",
+      "required": false,
+      "default": "npm",
+      "description": "Target package manager"
+    },
+    {
+      "name": "framework",
+      "type": "string",
+      "required": false,
+      "default": "mcp-sdk",
+      "description": "Agent framework"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "default": "typescript",
+      "description": "Programming language"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "required": false,
+      "default": "MIT",
+      "description": "Open source license"
+    }
+  ],
+  "folders": [
+    "src",
+    "src/tools",
+    "src/prompts"
+  ],
+  "files": [
+    { "path": "README.md", "description": "Project documentation", "is_template": true },
+    { "path": "package.json", "description": "Package manifest", "is_template": true },
+    { "path": "src/agent.ts", "description": "Agent orchestration logic", "is_template": true },
+    { "path": "src/mcp-server.ts", "description": "MCP Tool Server implementation", "is_template": true }
+  ],
+  "requirements": {
+    "node_version": ">=18.0.0",
+    "package_manager": "npm"
+  },
+  "dependencies": {
+    "core": {
+      "@modelcontextprotocol/sdk": "^0.1.0"
+    },
+    "dev": {
+      "@types/node": "^20.14.9",
+      "typescript": "^5.4.5"
+    }
+  },
+  "post_scaffold": [
+    "npm install",
+    "git init"
+  ]
+}

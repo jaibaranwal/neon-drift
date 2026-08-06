@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jai.ai/schemas/template-registry.schema.json",
+  "title": "TemplateRegistrySchema",
+  "description": "JSON Schema validating the master project starter template registry index file (templates/registry.json) in JAI AI Development OS",
+  "type": "object",
+  "required": ["version", "description", "templates"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI or relative path to the schema definition"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "SemVer version of the registry index format"
+    },
+    "description": {
+      "type": "string",
+      "description": "High-level summary of the template registry index"
+    },
+    "templates": {
+      "type": "array",
+      "description": "List of registered project starter template blueprints",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "category",
+          "supported_stacks",
+          "language",
+          "framework",
+          "version",
+          "tags"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique starter template blueprint identifier"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable starter template name"
+          },
+          "description": {
+            "type": "string",
+            "description": "Summary of template architecture, components, and purpose"
+          },
+          "category": {
+            "type": "string",
+            "enum": ["frontend", "backend", "fullstack", "ai", "cli", "mobile", "desktop"],
+            "description": "Primary architectural category"
+          },
+          "supported_stacks": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Supported technology stack identifiers"
+          },
+          "language": {
+            "type": "string",
+            "description": "Primary programming language"
+          },
+          "framework": {
+            "type": "string",
+            "description": "Primary web or application framework"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "description": "SemVer version of the template blueprint"
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Searchable keyword tags for blueprint selection"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

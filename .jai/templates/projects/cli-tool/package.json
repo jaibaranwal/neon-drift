@@ -1,0 +1,22 @@
+{
+  "name": "{{project_name}}",
+  "version": "0.1.0",
+  "description": "Command-line utility built with Commander and TypeScript",
+  "main": "dist/cli.js",
+  "bin": {
+    "{{project_name}}": "./bin/index.js"
+  },
+  "type": "commonjs",
+  "author": "{{author}}",
+  "license": "{{license}}",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "typescript": "^5.4.5"
+  }
+}

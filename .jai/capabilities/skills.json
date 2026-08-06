@@ -1,0 +1,81 @@
+{
+  "$schema": "./registry.schema.json",
+  "id": "skills-index",
+  "category": "skill",
+  "version": "1.0.0",
+  "description": "Discovery index of all registered skill capabilities in JAI AI Development OS.",
+  "capabilities": [
+    {
+      "id": "planning",
+      "name": "Planning Skill",
+      "category": "skill",
+      "path": "skills/planning/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["planning", "research", "implementation-plan", "pre-execution"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Pre-implementation research, complexity assessment, and implementation_plan.md authoring.",
+      "roles": ["planner", "project-manager"]
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture Skill",
+      "category": "skill",
+      "path": "skills/architecture/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["architecture", "adr", "system-design", "api-contract"],
+      "dependencies": [],
+      "status": "active",
+      "description": "System design, API contract definition, ADR authoring, and vendor neutrality audit.",
+      "roles": ["architect", "technical-researcher"]
+    },
+    {
+      "id": "debugging",
+      "name": "Debugging Skill",
+      "category": "skill",
+      "path": "skills/debugging/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["debugging", "root-cause", "regression-test", "defect"],
+      "dependencies": [],
+      "status": "active",
+      "description": "8-rung Debugging Ladder execution, defect reproduction, and failing regression test creation.",
+      "roles": ["debugger"]
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review Skill",
+      "category": "skill",
+      "path": "skills/code-review/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["review", "quality", "security", "pre-commit"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Pre-commit checklist auditing, Blocking/Non-blocking feedback categorisation, and secret hygiene.",
+      "roles": ["reviewer"]
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation Skill",
+      "category": "skill",
+      "path": "skills/documentation/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["documentation", "readme", "changelog", "adr", "relative-links"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Tech docs updates, JSDoc/docstrings, relative link auditing, and CHANGELOG.md maintenance.",
+      "roles": ["documentation-engineer"]
+    },
+    {
+      "id": "git-operations",
+      "name": "Git Operations Skill",
+      "category": "skill",
+      "path": "skills/git-operations/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["git", "commit", "branch", "conventional-commits", "atomic"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Conventional Commits formatting, atomic commit creation, feature branching rules, and safety guardrails.",
+      "roles": ["planner", "frontend", "backend", "ai-ml", "debugger", "reviewer"]
+    }
+  ]
+}

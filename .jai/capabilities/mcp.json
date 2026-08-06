@@ -1,0 +1,69 @@
+{
+  "$schema": "./registry.schema.json",
+  "id": "mcp-index",
+  "category": "mcp",
+  "version": "1.0.0",
+  "description": "Discovery index of all registered MCP server capabilities in JAI AI Development OS.",
+  "capabilities": [
+    {
+      "id": "mcp-filesystem",
+      "name": "Filesystem MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/filesystem.json",
+      "version": "1.0.0",
+      "tags": ["filesystem", "read", "write", "search", "workspace"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Local workspace file viewing, regex searching, and atomic editing within workspace boundaries.",
+      "roles": ["planner", "frontend", "backend", "ai-ml", "debugger", "reviewer", "documentation-engineer"]
+    },
+    {
+      "id": "mcp-github",
+      "name": "GitHub MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/github.json",
+      "version": "1.0.0",
+      "tags": ["github", "pr", "issues", "git-diff", "ci"],
+      "dependencies": [],
+      "status": "active",
+      "description": "GitHub API integration for repository issues, pull requests, git diffs, and branch operations.",
+      "roles": ["reviewer", "deployment-engineer", "planner"]
+    },
+    {
+      "id": "mcp-playwright",
+      "name": "Playwright MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/playwright.json",
+      "version": "1.0.0",
+      "tags": ["browser", "e2e", "ui-testing", "dom", "accessibility", "screenshot"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Browser automation, UI end-to-end testing, DOM inspection, and screenshot capture.",
+      "roles": ["frontend", "reviewer"]
+    },
+    {
+      "id": "mcp-context7",
+      "name": "Context7 MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/context7.json",
+      "version": "1.0.0",
+      "tags": ["documentation", "semantic-search", "knowledge", "lookup"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Documentation lookup, codebase knowledge retrieval, and semantic search.",
+      "roles": ["planner", "architect", "technical-researcher", "documentation-engineer"]
+    },
+    {
+      "id": "mcp-sequential-thinking",
+      "name": "Sequential Thinking MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/sequential-thinking.json",
+      "version": "1.0.0",
+      "tags": ["reasoning", "decomposition", "hypothesis", "planning", "architecture"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Structured multi-step reasoning, hypothesis testing, and task decomposition.",
+      "roles": ["planner", "architect", "technical-researcher", "ai-ml"]
+    }
+  ]
+}

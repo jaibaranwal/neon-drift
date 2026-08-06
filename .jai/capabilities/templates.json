@@ -1,0 +1,81 @@
+{
+  "$schema": "./registry.schema.json",
+  "id": "templates-index",
+  "category": "template",
+  "version": "1.0.0",
+  "description": "Discovery index of all registered project starter template blueprints in JAI AI Development OS.",
+  "capabilities": [
+    {
+      "id": "frontend-react-vite",
+      "name": "Frontend React Vite Starter",
+      "category": "template",
+      "path": "templates/projects/frontend-react-vite/template.json",
+      "version": "1.0.0",
+      "tags": ["react", "vite", "typescript", "spa", "frontend"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal React + Vite + TypeScript web application starter blueprint.",
+      "roles": ["frontend"]
+    },
+    {
+      "id": "backend-node-express",
+      "name": "Backend Node Express Starter",
+      "category": "template",
+      "path": "templates/projects/backend-node-express/template.json",
+      "version": "1.0.0",
+      "tags": ["node", "express", "typescript", "api", "backend"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Node.js + Express + TypeScript REST API starter blueprint.",
+      "roles": ["backend"]
+    },
+    {
+      "id": "fullstack-nextjs",
+      "name": "Fullstack Next.js Starter",
+      "category": "template",
+      "path": "templates/projects/fullstack-nextjs/template.json",
+      "version": "1.0.0",
+      "tags": ["nextjs", "react", "typescript", "fullstack", "app-router"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Next.js App Router + TypeScript fullstack application starter blueprint.",
+      "roles": ["frontend", "backend"]
+    },
+    {
+      "id": "python-fastapi",
+      "name": "Python FastAPI Starter",
+      "category": "template",
+      "path": "templates/projects/python-fastapi/template.json",
+      "version": "1.0.0",
+      "tags": ["python", "fastapi", "uvicorn", "rest", "backend"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Python + FastAPI + Uvicorn REST microservice starter blueprint.",
+      "roles": ["backend"]
+    },
+    {
+      "id": "ai-agent",
+      "name": "AI Agent & MCP Server Starter",
+      "category": "template",
+      "path": "templates/projects/ai-agent/template.json",
+      "version": "1.0.0",
+      "tags": ["ai", "agent", "mcp", "typescript", "tool-server"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Autonomous AI Agent and Model Context Protocol server starter blueprint.",
+      "roles": ["ai-ml"]
+    },
+    {
+      "id": "cli-tool",
+      "name": "CLI Utility Starter",
+      "category": "template",
+      "path": "templates/projects/cli-tool/template.json",
+      "version": "1.0.0",
+      "tags": ["cli", "terminal", "utility", "typescript", "node"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Node.js + TypeScript CLI utility starter blueprint.",
+      "roles": ["frontend", "backend"]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jai.ai/schemas/mcp-registry.schema.json",
+  "title": "MCPRegistrySchema",
+  "description": "JSON Schema validating the master MCP server registry index file (mcp/registry.json) in JAI AI Development OS",
+  "type": "object",
+  "required": ["version", "description", "servers"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI or relative path to the schema definition"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "SemVer version of the registry format"
+    },
+    "description": {
+      "type": "string",
+      "description": "High-level summary of the MCP registry index"
+    },
+    "servers": {
+      "type": "array",
+      "description": "List of registered MCP server index entries",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "version",
+          "description",
+          "category",
+          "manifest",
+          "permission_level",
+          "availability",
+          "priority"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique MCP server identifier"
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable display name of the MCP server"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "description": "SemVer version of the server entry"
+          },
+          "description": {
+            "type": "string",
+            "description": "Detailed explanation of server capabilities and tool set"
+          },
+          "category": {
+            "type": "string",
+            "description": "Functional domain classification"
+          },
+          "manifest": {
+            "type": "string",
+            "description": "Relative path to the server definition JSON manifest file"
+          },
+          "permission_level": {
+            "type": "string",
+            "enum": ["read-only", "write-workspace", "execute-command", "admin"],
+            "description": "Security and access control level required"
+          },
+          "availability": {
+            "type": "string",
+            "enum": ["active", "deprecated", "experimental"],
+            "description": "Current lifecycle status of the server entry"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Tool resolution priority score (0-100)"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

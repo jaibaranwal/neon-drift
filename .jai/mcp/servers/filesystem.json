@@ -1,0 +1,60 @@
+{
+  "$schema": "../server.schema.json",
+  "id": "filesystem",
+  "name": "Filesystem MCP Server",
+  "version": "1.0.0",
+  "description": "Provides secure, sandboxed access to local workspace files for reading, searching, and writing.",
+  "category": "filesystem",
+  "transport": "stdio",
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-filesystem", "./"],
+  "env": {},
+  "capabilities": [
+    "file-reading",
+    "file-writing",
+    "directory-listing",
+    "grep-search"
+  ],
+  "permissions": {
+    "level": "write-workspace",
+    "human_approval_required": false
+  },
+  "availability": "active",
+  "priority": 100,
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read file content from within the workspace boundary.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string", "description": "Relative file path within workspace" }
+        }
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Write or overwrite file content within workspace boundary.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["path", "content"],
+        "properties": {
+          "path": { "type": "string", "description": "Relative file path within workspace" },
+          "content": { "type": "string", "description": "File text content" }
+        }
+      }
+    },
+    {
+      "name": "list_directory",
+      "description": "List files and subdirectories.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string", "description": "Relative directory path" }
+        }
+      }
+    }
+  ]
+}

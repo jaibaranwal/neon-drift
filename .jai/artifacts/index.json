@@ -1,0 +1,84 @@
+[
+  {
+    "artifact_id": "art_plans_20260806_063904_58363d40",
+    "type": "plans",
+    "name": "Plan: Create Pong",
+    "relative_path": ".jai/artifacts/plans/art_plans_20260806_063904_58363d40.txt",
+    "created_at_iso": "2026-08-06T06:39:04.016780+00:00",
+    "size_bytes": 1589,
+    "metadata": {
+      "session_id": "sess_20260806_063904_1511e6b9",
+      "checkpoint_id": "chk_20260806_063904_b7dc6649"
+    }
+  },
+  {
+    "artifact_id": "art_plans_20260806_063919_901f0186",
+    "type": "plans",
+    "name": "Plan: hii",
+    "relative_path": ".jai/artifacts/plans/art_plans_20260806_063919_901f0186.txt",
+    "created_at_iso": "2026-08-06T06:39:19.175411+00:00",
+    "size_bytes": 1425,
+    "metadata": {
+      "session_id": "sess_20260806_063919_f3b52e5c",
+      "checkpoint_id": "chk_20260806_063919_2097a51c"
+    }
+  },
+  {
+    "artifact_id": "art_reports_20260806_063919_b07aea98",
+    "type": "reports",
+    "name": "Report: hii",
+    "relative_path": ".jai/artifacts/reports/art_reports_20260806_063919_b07aea98.txt",
+    "created_at_iso": "2026-08-06T06:39:19.176460+00:00",
+    "size_bytes": 1233,
+    "metadata": {
+      "session_id": "sess_20260806_063919_f3b52e5c",
+      "success": true
+    }
+  },
+  {
+    "artifact_id": "art_logs_20260806_063919_6b0810e2",
+    "type": "logs",
+    "name": "Metrics: hii",
+    "relative_path": ".jai/artifacts/logs/art_logs_20260806_063919_6b0810e2.txt",
+    "created_at_iso": "2026-08-06T06:39:19.177460+00:00",
+    "size_bytes": 1444,
+    "metadata": {
+      "session_id": "sess_20260806_063919_f3b52e5c"
+    }
+  },
+  {
+    "artifact_id": "art_plans_20260806_064137_53f8bfda",
+    "type": "plans",
+    "name": "Plan: ## Previous Conversation Conte",
+    "relative_path": ".jai/artifacts/plans/art_plans_20260806_064137_53f8bfda.txt",
+    "created_at_iso": "2026-08-06T06:41:37.708423+00:00",
+    "size_bytes": 1783,
+    "metadata": {
+      "session_id": "sess_20260806_064137_b1d614ec",
+      "checkpoint_id": "chk_20260806_064137_1fde03fb"
+    }
+  },
+  {
+    "artifact_id": "art_reports_20260806_064137_1c780b62",
+    "type": "reports",
+    "name": "Report: ## Previous Conversation Conte",
+    "relative_path": ".jai/artifacts/reports/art_reports_20260806_064137_1c780b62.txt",
+    "created_at_iso": "2026-08-06T06:41:37.709689+00:00",
+    "size_bytes": 1456,
+    "metadata": {
+      "session_id": "sess_20260806_064137_b1d614ec",
+      "success": true
+    }
+  },
+  {
+    "artifact_id": "art_logs_20260806_064137_3b5e9014",
+    "type": "logs",
+    "name": "Metrics: ## Previous Conversation Conte",
+    "relative_path": ".jai/artifacts/logs/art_logs_20260806_064137_3b5e9014.txt",
+    "created_at_iso": "2026-08-06T06:41:37.710795+00:00",
+    "size_bytes": 1475,
+    "metadata": {
+      "session_id": "sess_20260806_064137_b1d614ec"
+    }
+  }
+]

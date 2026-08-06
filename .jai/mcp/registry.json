@@ -1,0 +1,62 @@
+{
+  "$schema": "./registry.schema.json",
+  "version": "1.0.0",
+  "description": "Master MCP Registry Index for JAI AI Development OS",
+  "servers": [
+    {
+      "id": "filesystem",
+      "name": "Filesystem MCP Server",
+      "version": "1.0.0",
+      "description": "Local workspace file viewing, regex searching, and atomic editing within workspace boundaries.",
+      "category": "filesystem",
+      "manifest": "mcp/servers/filesystem.json",
+      "permission_level": "write-workspace",
+      "availability": "active",
+      "priority": 100
+    },
+    {
+      "id": "github",
+      "name": "GitHub MCP Server",
+      "version": "1.0.0",
+      "description": "GitHub API integration for repository issues, pull requests, git diffs, and branch operations.",
+      "category": "github",
+      "manifest": "mcp/servers/github.json",
+      "permission_level": "execute-command",
+      "availability": "active",
+      "priority": 90
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright MCP Server",
+      "version": "1.0.0",
+      "description": "Browser automation, UI end-to-end testing, DOM element inspection, accessibility auditing, and screenshot capture.",
+      "category": "playwright",
+      "manifest": "mcp/servers/playwright.json",
+      "permission_level": "execute-command",
+      "availability": "active",
+      "priority": 85
+    },
+    {
+      "id": "context7",
+      "name": "Context7 MCP Server",
+      "version": "1.0.0",
+      "description": "Documentation lookup, codebase knowledge retrieval, and semantic search.",
+      "category": "context7",
+      "manifest": "mcp/servers/context7.json",
+      "permission_level": "read-only",
+      "availability": "active",
+      "priority": 80
+    },
+    {
+      "id": "sequential-thinking",
+      "name": "Sequential Thinking MCP Server",
+      "version": "1.0.0",
+      "description": "Structured multi-step reasoning, hypothesis testing, task decomposition, and architecture trade-off evaluation.",
+      "category": "sequential-thinking",
+      "manifest": "mcp/servers/sequential-thinking.json",
+      "permission_level": "read-only",
+      "availability": "active",
+      "priority": 75
+    }
+  ]
+}

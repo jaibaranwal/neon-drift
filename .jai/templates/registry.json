@@ -1,0 +1,73 @@
+{
+  "$schema": "./registry.schema.json",
+  "version": "1.0.0",
+  "description": "Master registry index of registered project starter template blueprints for JAI AI Development OS.",
+  "templates": [
+    {
+      "id": "frontend-react-vite",
+      "name": "Frontend React Vite Starter",
+      "description": "Minimal React + Vite + TypeScript web application starter blueprint.",
+      "category": "frontend",
+      "supported_stacks": ["frontend-spa", "web-app"],
+      "language": "typescript",
+      "framework": "react",
+      "version": "1.0.0",
+      "tags": ["react", "vite", "typescript", "spa", "frontend"]
+    },
+    {
+      "id": "backend-node-express",
+      "name": "Backend Node Express Starter",
+      "description": "Minimal Node.js + Express + TypeScript REST API starter blueprint.",
+      "category": "backend",
+      "supported_stacks": ["backend-api", "rest-service"],
+      "language": "typescript",
+      "framework": "express",
+      "version": "1.0.0",
+      "tags": ["node", "express", "typescript", "api", "backend"]
+    },
+    {
+      "id": "fullstack-nextjs",
+      "name": "Fullstack Next.js Starter",
+      "description": "Minimal Next.js (App Router) + TypeScript fullstack application starter blueprint.",
+      "category": "fullstack",
+      "supported_stacks": ["fullstack-app", "ssr-web"],
+      "language": "typescript",
+      "framework": "nextjs",
+      "version": "1.0.0",
+      "tags": ["nextjs", "react", "typescript", "fullstack", "app-router"]
+    },
+    {
+      "id": "python-fastapi",
+      "name": "Python FastAPI Starter",
+      "description": "Minimal Python + FastAPI + Uvicorn REST microservice starter blueprint.",
+      "category": "backend",
+      "supported_stacks": ["backend-api", "microservice"],
+      "language": "python",
+      "framework": "fastapi",
+      "version": "1.0.0",
+      "tags": ["python", "fastapi", "uvicorn", "rest", "backend"]
+    },
+    {
+      "id": "ai-agent",
+      "name": "AI Agent & MCP Server Starter",
+      "description": "Minimal Autonomous AI Agent and Model Context Protocol (MCP) server starter blueprint.",
+      "category": "ai",
+      "supported_stacks": ["ai-agent-mcp", "mcp-server"],
+      "language": "typescript",
+      "framework": "mcp-sdk",
+      "version": "1.0.0",
+      "tags": ["ai", "agent", "mcp", "typescript", "tool-server"]
+    },
+    {
+      "id": "cli-tool",
+      "name": "CLI Utility Starter",
+      "description": "Minimal Node.js + TypeScript Command-Line Interface (CLI) utility starter blueprint.",
+      "category": "cli",
+      "supported_stacks": ["cli-tool", "developer-utility"],
+      "language": "typescript",
+      "framework": "commander",
+      "version": "1.0.0",
+      "tags": ["cli", "terminal", "utility", "typescript", "node"]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../server.schema.json",
+  "id": "playwright",
+  "name": "Playwright MCP Server",
+  "version": "1.0.0",
+  "description": "Provides browser automation, UI testing, DOM inspection, accessibility tree auditing, and visual screenshot capture.",
+  "category": "playwright",
+  "transport": "stdio",
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-playwright"],
+  "env": {},
+  "capabilities": [
+    "browser-navigation",
+    "dom-inspection",
+    "screenshot-capture",
+    "a11y-auditing"
+  ],
+  "permissions": {
+    "level": "execute-command",
+    "human_approval_required": false
+  },
+  "availability": "active",
+  "priority": 85,
+  "tools": [
+    {
+      "name": "navigate",
+      "description": "Navigate browser page to specified target URL.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "take_screenshot",
+      "description": "Capture visual screenshot of current browser viewport.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" }
+        }
+      }
+    }
+  ]
+}

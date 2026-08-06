@@ -1,0 +1,85 @@
+{
+  "$schema": "../../template.schema.json",
+  "metadata": {
+    "id": "cli-tool",
+    "name": "CLI Utility Starter",
+    "version": "1.0.0",
+    "description": "Minimal Node.js + TypeScript Command-Line Interface (CLI) utility starter blueprint.",
+    "category": "cli",
+    "language": "typescript",
+    "framework": "commander",
+    "author": "{{author}}",
+    "license": "{{license}}"
+  },
+  "variables": [
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": true,
+      "description": "Name of target project and CLI command slug"
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "required": false,
+      "default": "JAI AI Developer",
+      "description": "Author or organization name"
+    },
+    {
+      "name": "package_manager",
+      "type": "string",
+      "required": false,
+      "default": "npm",
+      "description": "Target package manager"
+    },
+    {
+      "name": "framework",
+      "type": "string",
+      "required": false,
+      "default": "commander",
+      "description": "CLI argument parser framework"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "default": "typescript",
+      "description": "Programming language"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "required": false,
+      "default": "MIT",
+      "description": "Open source license"
+    }
+  ],
+  "folders": [
+    "src",
+    "src/commands",
+    "bin"
+  ],
+  "files": [
+    { "path": "README.md", "description": "Project documentation", "is_template": true },
+    { "path": "package.json", "description": "Package manifest", "is_template": true },
+    { "path": "bin/index.js", "description": "Executable binary entry point", "is_template": true },
+    { "path": "src/cli.ts", "description": "CLI command parser entry", "is_template": true }
+  ],
+  "requirements": {
+    "node_version": ">=18.0.0",
+    "package_manager": "npm"
+  },
+  "dependencies": {
+    "core": {
+      "commander": "^12.1.0"
+    },
+    "dev": {
+      "@types/node": "^20.14.9",
+      "typescript": "^5.4.5"
+    }
+  },
+  "post_scaffold": [
+    "npm install",
+    "git init"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jai.ai/schemas/mcp-server.schema.json",
+  "title": "MCPServerDefinition",
+  "description": "JSON Schema for MCP server definition files in JAI AI Development OS",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "description",
+    "category",
+    "transport",
+    "command",
+    "args",
+    "env",
+    "capabilities",
+    "permissions",
+    "availability",
+    "priority",
+    "tools"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI or relative path to the schema definition"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique identifier for the MCP server (e.g. filesystem, github)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the MCP server"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic version of the server definition"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed explanation of purpose and integration scope"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "filesystem",
+        "github",
+        "playwright",
+        "context7",
+        "sequential-thinking"
+      ],
+      "description": "Authorized initial MCP category"
+    },
+    "transport": {
+      "type": "string",
+      "enum": ["stdio", "sse", "http"],
+      "description": "Transport protocol layer"
+    },
+    "command": {
+      "type": "string",
+      "description": "Executable binary command (e.g. npx, python, node)"
+    },
+    "args": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Command line arguments passed to binary"
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Required environment variables (references to system env only)"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Declared capabilities exposed by this server"
+    },
+    "permissions": {
+      "type": "object",
+      "required": ["level", "human_approval_required"],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["read-only", "write-workspace", "execute-command", "admin-system"],
+          "description": "Mandatory permission level tier"
+        },
+        "human_approval_required": {
+          "type": "boolean",
+          "description": "Whether destructive actions require human confirmation"
+        }
+      }
+    },
+    "availability": {
+      "type": "string",
+      "enum": ["active", "degraded", "disabled"],
+      "description": "Runtime availability status"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Selection priority weighting (100 = highest)"
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "inputSchema"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "inputSchema": { "type": "object" },
+          "outputSchema": { "type": "object" }
+        }
+      },
+      "description": "List of tool specifications exposed by this server"
+    }
+  },
+  "additionalProperties": false
+}

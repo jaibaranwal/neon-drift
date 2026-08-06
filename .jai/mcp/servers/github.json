@@ -1,0 +1,53 @@
+{
+  "$schema": "../server.schema.json",
+  "id": "github",
+  "name": "GitHub MCP Server",
+  "version": "1.0.0",
+  "description": "Integrates with GitHub API for inspecting issues, managing pull requests, viewing diffs, and checking workflows.",
+  "category": "github",
+  "transport": "stdio",
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-github"],
+  "env": {
+    "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+  },
+  "capabilities": [
+    "issue-tracking",
+    "pull-request-management",
+    "git-diff-inspection",
+    "workflow-status"
+  ],
+  "permissions": {
+    "level": "execute-command",
+    "human_approval_required": true
+  },
+  "availability": "active",
+  "priority": 90,
+  "tools": [
+    {
+      "name": "create_pull_request",
+      "description": "Create a new pull request on GitHub.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["title", "body", "head", "base"],
+        "properties": {
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "head": { "type": "string" },
+          "base": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "get_issue",
+      "description": "Fetch issue details by issue number.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["issue_number"],
+        "properties": {
+          "issue_number": { "type": "integer" }
+        }
+      }
+    }
+  ]
+}

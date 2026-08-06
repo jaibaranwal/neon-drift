@@ -1,0 +1,108 @@
+{
+  "$schema": "./registry.schema.json",
+  "id": "workflows-index",
+  "category": "workflow",
+  "version": "1.0.0",
+  "description": "Discovery index of all registered workflow playbooks in JAI AI Development OS.",
+  "capabilities": [
+    {
+      "id": "create-project",
+      "name": "Create Project Workflow",
+      "category": "workflow",
+      "path": "workflows/create-project.md",
+      "version": "1.0.0",
+      "tags": ["new-project", "scaffold", "initialise", "project-generator"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" },
+        { "id": "architecture", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "End-to-end new project scaffolding from idea analysis to execution plan.",
+      "roles": ["project-manager", "planner", "architect"]
+    },
+    {
+      "id": "bug-fix",
+      "name": "Bug Fix Workflow",
+      "category": "workflow",
+      "path": "workflows/bug-fix.md",
+      "version": "1.0.0",
+      "tags": ["bug-fix", "defect", "regression", "root-cause"],
+      "dependencies": [
+        { "id": "debugging", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Systematic defect isolation, root-cause fix, and regression-proof resolution.",
+      "roles": ["debugger", "reviewer"]
+    },
+    {
+      "id": "improve-project",
+      "name": "Improve Project Workflow",
+      "category": "workflow",
+      "path": "workflows/improve-project.md",
+      "version": "1.0.0",
+      "tags": ["improve", "enhance", "refactor", "feature"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" },
+        { "id": "code-review", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Planned feature development, code improvement, and refactoring.",
+      "roles": ["planner", "frontend", "backend", "ai-ml", "reviewer"]
+    },
+    {
+      "id": "research",
+      "name": "Research Workflow",
+      "category": "workflow",
+      "path": "workflows/research.md",
+      "version": "1.0.0",
+      "tags": ["research", "evaluate", "compare", "spike", "adr"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" },
+        { "id": "architecture", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Technical research spike, technology evaluation, and ADR synthesis.",
+      "roles": ["planner", "architect", "technical-researcher"]
+    },
+    {
+      "id": "hackathon",
+      "name": "Hackathon Workflow",
+      "category": "workflow",
+      "path": "workflows/hackathon.md",
+      "version": "1.0.0",
+      "tags": ["hackathon", "prototype", "poc", "timebox", "rapid"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Rapid proof-of-concept prototyping under a fixed time budget.",
+      "roles": ["project-manager", "frontend", "backend"]
+    },
+    {
+      "id": "new-project",
+      "name": "New Project Workflow",
+      "category": "workflow",
+      "path": "workflows/new-project.md",
+      "version": "1.0.0",
+      "tags": ["new-project", "scaffold"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Scaffold and initialize new projects from scratch.",
+      "roles": ["project-manager", "planner"]
+    },
+    {
+      "id": "feature",
+      "name": "Feature Workflow",
+      "category": "workflow",
+      "path": "workflows/feature.md",
+      "version": "1.0.0",
+      "tags": ["feature", "improve", "enhance"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Implement new capabilities and major enhancements.",
+      "roles": ["planner", "frontend", "backend", "ai-ml"]
+    }
+  ]
+}

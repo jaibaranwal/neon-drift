@@ -1,0 +1,89 @@
+{
+  "$schema": "../../template.schema.json",
+  "metadata": {
+    "id": "python-fastapi",
+    "name": "Python FastAPI Starter",
+    "version": "1.0.0",
+    "description": "Minimal Python + FastAPI + Uvicorn REST microservice starter blueprint.",
+    "category": "backend",
+    "language": "python",
+    "framework": "fastapi",
+    "author": "{{author}}",
+    "license": "{{license}}"
+  },
+  "variables": [
+    {
+      "name": "project_name",
+      "type": "string",
+      "required": true,
+      "description": "Name of target project and python package slug"
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "required": false,
+      "default": "JAI AI Developer",
+      "description": "Author or organization name"
+    },
+    {
+      "name": "package_manager",
+      "type": "string",
+      "required": false,
+      "default": "pip",
+      "description": "Target package manager"
+    },
+    {
+      "name": "framework",
+      "type": "string",
+      "required": false,
+      "default": "fastapi",
+      "description": "Backend framework"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "default": "python",
+      "description": "Programming language"
+    },
+    {
+      "name": "license",
+      "type": "string",
+      "required": false,
+      "default": "MIT",
+      "description": "Open source license"
+    }
+  ],
+  "folders": [
+    "app",
+    "app/routers",
+    "app/models",
+    "tests"
+  ],
+  "files": [
+    { "path": "README.md", "description": "Project documentation", "is_template": true },
+    { "path": "pyproject.toml", "description": "Python project metadata and dependencies", "is_template": true },
+    { "path": "app/main.py", "description": "FastAPI application entry point", "is_template": true },
+    { "path": "app/routers/health.py", "description": "Healthcheck endpoint router", "is_template": true }
+  ],
+  "requirements": {
+    "node_version": "N/A",
+    "python_version": ">=3.10",
+    "package_manager": "pip"
+  },
+  "dependencies": {
+    "core": {
+      "fastapi": "^0.111.0",
+      "uvicorn": "^0.30.1",
+      "pydantic": "^2.7.4"
+    },
+    "dev": {
+      "pytest": "^8.2.2",
+      "httpx": "^0.27.0"
+    }
+  },
+  "post_scaffold": [
+    "pip install -e .",
+    "git init"
+  ]
+}

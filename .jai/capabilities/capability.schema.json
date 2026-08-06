@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jai.ai/schemas/capability.schema.json",
+  "title": "Capability Registry Entry Schema",
+  "description": "JSON Schema validating every entry in capabilities/registry.json and category index files for JAI AI Development OS.",
+  "type": "object",
+  "required": ["id", "name", "category", "path", "version", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique lowercase-hyphenated capability identifier."
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable display name."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["skill", "workflow", "template", "mcp", "role", "prompt"],
+      "description": "Capability category for discovery routing."
+    },
+    "path": {
+      "type": "string",
+      "description": "Relative path from repository root to the capability manifest or entry-point file."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "SemVer version string (major.minor.patch)."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Searchable keyword tags for filter-based lookup."
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "description": "Declared capability dependencies with SemVer version constraints."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deprecated", "draft"],
+      "description": "Lifecycle status of the capability."
+    },
+    "description": {
+      "type": "string",
+      "description": "Short single-sentence description of the capability's purpose."
+    },
+    "roles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "AI Role IDs that activate or own this capability."
+    }
+  },
+  "additionalProperties": false
+}

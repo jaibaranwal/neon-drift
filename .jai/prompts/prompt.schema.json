@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jai.ai/schemas/prompt.schema.json",
+  "title": "PromptContractSchema",
+  "description": "JSON Schema validating prompt templates and role manifests in JAI AI Development OS",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "type",
+    "description",
+    "variables"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique slug for the prompt template (e.g. system-base-v1, role-backend-v1)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human readable name of the prompt template"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semantic versioning number"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["system", "role", "workflow", "template"],
+      "description": "Prompt hierarchy tier classification"
+    },
+    "description": {
+      "type": "string",
+      "description": "Explanation of prompt purpose and application scope"
+    },
+    "extends": {
+      "type": "string",
+      "description": "Optional ID of parent prompt template for inheritance"
+    },
+    "variables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "required", "description"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["string", "number", "boolean", "array", "object"]
+          },
+          "required": { "type": "boolean" },
+          "default": {},
+          "description": { "type": "string" }
+        }
+      },
+      "description": "Schema map of declared {{variable}} placeholders"
+    }
+  },
+  "additionalProperties": true
+}

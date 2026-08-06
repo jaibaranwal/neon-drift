@@ -1,0 +1,153 @@
+{
+  "$schema": "./registry.schema.json",
+  "id": "roles-index",
+  "category": "role",
+  "version": "1.0.0",
+  "description": "Discovery index of all registered AI role contracts in JAI AI Development OS.",
+  "capabilities": [
+    {
+      "id": "project-manager",
+      "name": "Project Manager",
+      "category": "role",
+      "path": ".agents/project-manager.md",
+      "version": "1.0.0",
+      "tags": ["requirements", "scope", "task-decomposition", "stakeholder"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Requirements definition, scope management, and ordered task breakdown.",
+      "roles": ["project-manager"]
+    },
+    {
+      "id": "planner",
+      "name": "Planner",
+      "category": "role",
+      "path": ".agents/planner.md",
+      "version": "1.0.0",
+      "tags": ["planning", "implementation-plan", "dependency-mapping", "risk"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Implementation planning, dependency mapping, and risk identification.",
+      "roles": ["planner"]
+    },
+    {
+      "id": "architect",
+      "name": "Software Architect",
+      "category": "role",
+      "path": ".agents/architect.md",
+      "version": "1.0.0",
+      "tags": ["architecture", "api-contract", "data-model", "adr", "system-design"],
+      "dependencies": [
+        { "id": "architecture", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "System design, API contracts, data models, technology selection, and ADRs.",
+      "roles": ["architect"]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Engineer",
+      "category": "role",
+      "path": ".agents/frontend.md",
+      "version": "1.0.0",
+      "tags": ["frontend", "ui", "css", "react", "accessibility", "performance"],
+      "dependencies": [],
+      "status": "active",
+      "description": "UI components, routing, state management, CSS, accessibility, and performance.",
+      "roles": ["frontend"]
+    },
+    {
+      "id": "backend",
+      "name": "Backend Engineer",
+      "category": "role",
+      "path": ".agents/backend.md",
+      "version": "1.0.0",
+      "tags": ["backend", "api", "database", "authentication", "business-logic"],
+      "dependencies": [],
+      "status": "active",
+      "description": "APIs, business logic, database interactions, authentication, and background jobs.",
+      "roles": ["backend"]
+    },
+    {
+      "id": "ai-ml",
+      "name": "AI/ML Engineer",
+      "category": "role",
+      "path": ".agents/ai-ml.md",
+      "version": "1.0.0",
+      "tags": ["ai", "llm", "prompt", "agent", "skill", "mcp", "embedding"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Prompt engineering, LLM integration, agent logic, embedding pipelines, and evaluation.",
+      "roles": ["ai-ml"]
+    },
+    {
+      "id": "reviewer",
+      "name": "Reviewer",
+      "category": "role",
+      "path": ".agents/reviewer.md",
+      "version": "1.0.0",
+      "tags": ["review", "quality", "security", "standards", "test-coverage"],
+      "dependencies": [
+        { "id": "code-review", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Code quality, standards compliance, logic correctness, security, and test coverage.",
+      "roles": ["reviewer"]
+    },
+    {
+      "id": "debugger",
+      "name": "Debugger",
+      "category": "role",
+      "path": ".agents/debugger.md",
+      "version": "1.0.0",
+      "tags": ["debug", "root-cause", "fault-isolation", "regression-test"],
+      "dependencies": [
+        { "id": "debugging", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Fault isolation, root cause analysis, hypothesis testing, and fix validation.",
+      "roles": ["debugger"]
+    },
+    {
+      "id": "documentation-engineer",
+      "name": "Documentation Engineer",
+      "category": "role",
+      "path": ".agents/documentation.md",
+      "version": "1.0.0",
+      "tags": ["documentation", "readme", "adr", "changelog", "api-docs"],
+      "dependencies": [
+        { "id": "documentation", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "README files, ADRs, API docs, user guides, and inline explanatory comments.",
+      "roles": ["documentation-engineer"]
+    },
+    {
+      "id": "deployment-engineer",
+      "name": "Deployment Engineer",
+      "category": "role",
+      "path": ".agents/deployment.md",
+      "version": "1.0.0",
+      "tags": ["ci-cd", "docker", "pipeline", "release", "github-actions"],
+      "dependencies": [],
+      "status": "active",
+      "description": "CI/CD pipelines, containerisation, environment configuration, and release management.",
+      "roles": ["deployment-engineer"]
+    },
+    {
+      "id": "technical-researcher",
+      "name": "Technical Researcher",
+      "category": "role",
+      "path": ".agents/researcher.md",
+      "version": "1.0.0",
+      "tags": ["research", "spike", "evaluation", "trade-off", "adr"],
+      "dependencies": [
+        { "id": "architecture", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Technical spikes, technology evaluations, and trade-off comparison matrices.",
+      "roles": ["technical-researcher"]
+    }
+  ]
+}

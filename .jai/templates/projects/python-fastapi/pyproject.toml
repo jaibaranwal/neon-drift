@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{project_name}}"
+version = "0.1.0"
+description = "REST API microservice built with FastAPI and Uvicorn"
+authors = [{ name = "{{author}}" }]
+license = { text = "{{license}}" }
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.1",
+    "pydantic>=2.7.4"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.2",
+    "httpx>=0.27.0"
+]

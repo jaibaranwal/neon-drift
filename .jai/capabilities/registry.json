@@ -1,0 +1,602 @@
+{
+  "$schema": "./registry.schema.json",
+  "version": "1.0.0",
+  "description": "Unified Capability Discovery Registry for JAI AI Development OS. Aggregates all skills, workflows, templates, MCP servers, AI roles, and prompt packages into a single machine-readable lookup index.",
+  "indexes": {
+    "skills": "capabilities/skills.json",
+    "workflows": "capabilities/workflows.json",
+    "templates": "capabilities/templates.json",
+    "mcp": "capabilities/mcp.json",
+    "roles": "capabilities/roles.json",
+    "prompts": "capabilities/prompts.json"
+  },
+  "capabilities": [
+    {
+      "id": "planning",
+      "name": "Planning Skill",
+      "category": "skill",
+      "path": "skills/planning/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["planning", "research", "implementation-plan", "pre-execution"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Pre-implementation research, complexity assessment, and implementation_plan.md authoring."
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture Skill",
+      "category": "skill",
+      "path": "skills/architecture/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["architecture", "adr", "system-design", "api-contract"],
+      "dependencies": [],
+      "status": "active",
+      "description": "System design, API contract definition, ADR authoring, and vendor neutrality audit."
+    },
+    {
+      "id": "debugging",
+      "name": "Debugging Skill",
+      "category": "skill",
+      "path": "skills/debugging/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["debugging", "root-cause", "regression-test", "defect"],
+      "dependencies": [],
+      "status": "active",
+      "description": "8-rung Debugging Ladder execution, defect reproduction, and failing regression test creation."
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review Skill",
+      "category": "skill",
+      "path": "skills/code-review/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["review", "quality", "security", "pre-commit"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Pre-commit checklist auditing, Blocking/Non-blocking feedback categorisation, and secret hygiene."
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation Skill",
+      "category": "skill",
+      "path": "skills/documentation/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["documentation", "readme", "changelog", "adr", "relative-links"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Tech docs updates, JSDoc/docstrings, relative link auditing, and CHANGELOG.md maintenance."
+    },
+    {
+      "id": "git-operations",
+      "name": "Git Operations Skill",
+      "category": "skill",
+      "path": "skills/git-operations/SKILL.md",
+      "version": "1.0.0",
+      "tags": ["git", "commit", "branch", "conventional-commits", "atomic"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Conventional Commits formatting, atomic commit creation, feature branching rules, and safety guardrails."
+    },
+    {
+      "id": "create-project",
+      "name": "Create Project Workflow",
+      "category": "workflow",
+      "path": "workflows/create-project.md",
+      "version": "1.0.0",
+      "tags": ["new-project", "scaffold", "initialise", "project-generator"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" },
+        { "id": "architecture", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "End-to-end new project scaffolding from idea analysis to execution plan."
+    },
+    {
+      "id": "bug-fix",
+      "name": "Bug Fix Workflow",
+      "category": "workflow",
+      "path": "workflows/bug-fix.md",
+      "version": "1.0.0",
+      "tags": ["bug-fix", "defect", "regression", "root-cause"],
+      "dependencies": [
+        { "id": "debugging", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Systematic defect isolation, root-cause fix, and regression-proof resolution."
+    },
+    {
+      "id": "improve-project",
+      "name": "Improve Project Workflow",
+      "category": "workflow",
+      "path": "workflows/improve-project.md",
+      "version": "1.0.0",
+      "tags": ["improve", "enhance", "refactor", "feature"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" },
+        { "id": "code-review", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Planned feature development, code improvement, and refactoring."
+    },
+    {
+      "id": "research",
+      "name": "Research Workflow",
+      "category": "workflow",
+      "path": "workflows/research.md",
+      "version": "1.0.0",
+      "tags": ["research", "evaluate", "compare", "spike", "adr"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" },
+        { "id": "architecture", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Technical research spike, technology evaluation, and ADR synthesis."
+    },
+    {
+      "id": "hackathon",
+      "name": "Hackathon Workflow",
+      "category": "workflow",
+      "path": "workflows/hackathon.md",
+      "version": "1.0.0",
+      "tags": ["hackathon", "prototype", "poc", "timebox", "rapid"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Rapid proof-of-concept prototyping under a fixed time budget."
+    },
+    {
+      "id": "new-project",
+      "name": "New Project Workflow",
+      "category": "workflow",
+      "path": "workflows/new-project.md",
+      "version": "1.0.0",
+      "tags": ["new-project", "scaffold"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Scaffold and initialize new projects from scratch."
+    },
+    {
+      "id": "feature",
+      "name": "Feature Workflow",
+      "category": "workflow",
+      "path": "workflows/feature.md",
+      "version": "1.0.0",
+      "tags": ["feature", "improve", "enhance"],
+      "dependencies": [
+        { "id": "planning", "version": ">=1.0.0" }
+      ],
+      "status": "active",
+      "description": "Implement new capabilities and major enhancements."
+    },
+    {
+      "id": "frontend-react-vite",
+      "name": "Frontend React Vite Starter",
+      "category": "template",
+      "path": "templates/projects/frontend-react-vite/template.json",
+      "version": "1.0.0",
+      "tags": ["react", "vite", "typescript", "spa", "frontend"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal React + Vite + TypeScript web application starter blueprint."
+    },
+    {
+      "id": "backend-node-express",
+      "name": "Backend Node Express Starter",
+      "category": "template",
+      "path": "templates/projects/backend-node-express/template.json",
+      "version": "1.0.0",
+      "tags": ["node", "express", "typescript", "api", "backend"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Node.js + Express + TypeScript REST API starter blueprint."
+    },
+    {
+      "id": "fullstack-nextjs",
+      "name": "Fullstack Next.js Starter",
+      "category": "template",
+      "path": "templates/projects/fullstack-nextjs/template.json",
+      "version": "1.0.0",
+      "tags": ["nextjs", "react", "typescript", "fullstack", "app-router"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Next.js App Router + TypeScript fullstack application starter blueprint."
+    },
+    {
+      "id": "python-fastapi",
+      "name": "Python FastAPI Starter",
+      "category": "template",
+      "path": "templates/projects/python-fastapi/template.json",
+      "version": "1.0.0",
+      "tags": ["python", "fastapi", "uvicorn", "rest", "backend"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Python + FastAPI + Uvicorn REST microservice starter blueprint."
+    },
+    {
+      "id": "ai-agent",
+      "name": "AI Agent & MCP Server Starter",
+      "category": "template",
+      "path": "templates/projects/ai-agent/template.json",
+      "version": "1.0.0",
+      "tags": ["ai", "agent", "mcp", "typescript", "tool-server"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Autonomous AI Agent and Model Context Protocol server starter blueprint."
+    },
+    {
+      "id": "cli-tool",
+      "name": "CLI Utility Starter",
+      "category": "template",
+      "path": "templates/projects/cli-tool/template.json",
+      "version": "1.0.0",
+      "tags": ["cli", "terminal", "utility", "typescript", "node"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Minimal Node.js + TypeScript CLI utility starter blueprint."
+    },
+    {
+      "id": "mcp-filesystem",
+      "name": "Filesystem MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/filesystem.json",
+      "version": "1.0.0",
+      "tags": ["filesystem", "read", "write", "search", "workspace"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Local workspace file viewing, regex searching, and atomic editing within workspace boundaries."
+    },
+    {
+      "id": "mcp-github",
+      "name": "GitHub MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/github.json",
+      "version": "1.0.0",
+      "tags": ["github", "pr", "issues", "git-diff", "ci"],
+      "dependencies": [],
+      "status": "active",
+      "description": "GitHub API integration for repository issues, pull requests, git diffs, and branch operations."
+    },
+    {
+      "id": "mcp-playwright",
+      "name": "Playwright MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/playwright.json",
+      "version": "1.0.0",
+      "tags": ["browser", "e2e", "ui-testing", "dom", "accessibility"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Browser automation, UI end-to-end testing, DOM inspection, and screenshot capture."
+    },
+    {
+      "id": "mcp-context7",
+      "name": "Context7 MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/context7.json",
+      "version": "1.0.0",
+      "tags": ["documentation", "semantic-search", "knowledge", "lookup"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Documentation lookup, codebase knowledge retrieval, and semantic search."
+    },
+    {
+      "id": "mcp-sequential-thinking",
+      "name": "Sequential Thinking MCP Server",
+      "category": "mcp",
+      "path": "mcp/servers/sequential-thinking.json",
+      "version": "1.0.0",
+      "tags": ["reasoning", "decomposition", "hypothesis", "planning"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Structured multi-step reasoning, hypothesis testing, and task decomposition."
+    },
+    {
+      "id": "project-manager",
+      "name": "Project Manager",
+      "category": "role",
+      "path": ".agents/project-manager.md",
+      "version": "1.0.0",
+      "tags": ["requirements", "scope", "task-decomposition"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Requirements definition, scope management, and ordered task breakdown."
+    },
+    {
+      "id": "planner",
+      "name": "Planner",
+      "category": "role",
+      "path": ".agents/planner.md",
+      "version": "1.0.0",
+      "tags": ["planning", "implementation-plan", "dependency-mapping"],
+      "dependencies": [{ "id": "planning", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Implementation planning, dependency mapping, and risk identification."
+    },
+    {
+      "id": "architect",
+      "name": "Software Architect",
+      "category": "role",
+      "path": ".agents/architect.md",
+      "version": "1.0.0",
+      "tags": ["architecture", "api-contract", "adr", "system-design"],
+      "dependencies": [{ "id": "architecture", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "System design, API contracts, data models, technology selection, and ADRs."
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Engineer",
+      "category": "role",
+      "path": ".agents/frontend.md",
+      "version": "1.0.0",
+      "tags": ["frontend", "ui", "css", "react", "accessibility"],
+      "dependencies": [],
+      "status": "active",
+      "description": "UI components, routing, state management, CSS, accessibility, and performance."
+    },
+    {
+      "id": "backend",
+      "name": "Backend Engineer",
+      "category": "role",
+      "path": ".agents/backend.md",
+      "version": "1.0.0",
+      "tags": ["backend", "api", "database", "authentication"],
+      "dependencies": [],
+      "status": "active",
+      "description": "APIs, business logic, database interactions, authentication, and background jobs."
+    },
+    {
+      "id": "ai-ml",
+      "name": "AI/ML Engineer",
+      "category": "role",
+      "path": ".agents/ai-ml.md",
+      "version": "1.0.0",
+      "tags": ["ai", "llm", "prompt", "agent", "mcp", "embedding"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Prompt engineering, LLM integration, agent logic, embedding pipelines, and evaluation."
+    },
+    {
+      "id": "reviewer",
+      "name": "Reviewer",
+      "category": "role",
+      "path": ".agents/reviewer.md",
+      "version": "1.0.0",
+      "tags": ["review", "quality", "security", "standards"],
+      "dependencies": [{ "id": "code-review", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Code quality, standards compliance, logic correctness, security, and test coverage."
+    },
+    {
+      "id": "debugger",
+      "name": "Debugger",
+      "category": "role",
+      "path": ".agents/debugger.md",
+      "version": "1.0.0",
+      "tags": ["debug", "root-cause", "fault-isolation"],
+      "dependencies": [{ "id": "debugging", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Fault isolation, root cause analysis, hypothesis testing, and fix validation."
+    },
+    {
+      "id": "documentation-engineer",
+      "name": "Documentation Engineer",
+      "category": "role",
+      "path": ".agents/documentation.md",
+      "version": "1.0.0",
+      "tags": ["documentation", "readme", "adr", "changelog"],
+      "dependencies": [{ "id": "documentation", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "README files, ADRs, API docs, user guides, and inline explanatory comments."
+    },
+    {
+      "id": "deployment-engineer",
+      "name": "Deployment Engineer",
+      "category": "role",
+      "path": ".agents/deployment.md",
+      "version": "1.0.0",
+      "tags": ["ci-cd", "docker", "pipeline", "release"],
+      "dependencies": [],
+      "status": "active",
+      "description": "CI/CD pipelines, containerisation, environment configuration, and release management."
+    },
+    {
+      "id": "technical-researcher",
+      "name": "Technical Researcher",
+      "category": "role",
+      "path": ".agents/researcher.md",
+      "version": "1.0.0",
+      "tags": ["research", "spike", "evaluation", "trade-off"],
+      "dependencies": [{ "id": "architecture", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Technical spikes, technology evaluations, and trade-off comparison matrices."
+    },
+    {
+      "id": "prompt-system",
+      "name": "System Prompt",
+      "category": "prompt",
+      "path": "prompts/system/system.md",
+      "version": "1.0.0",
+      "tags": ["system", "global", "operating-principles", "safety"],
+      "dependencies": [],
+      "status": "active",
+      "description": "Global operating system prompt embedding JAI.md philosophy and safety rules."
+    },
+    {
+      "id": "prompt-role-project-manager",
+      "name": "Project Manager Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/project-manager.md",
+      "version": "1.0.0",
+      "tags": ["role", "project-manager"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Project Manager identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-planner",
+      "name": "Planner Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/planner.md",
+      "version": "1.0.0",
+      "tags": ["role", "planner"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Planner identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-architect",
+      "name": "Architect Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/architect.md",
+      "version": "1.0.0",
+      "tags": ["role", "architect"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Software Architect identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-frontend",
+      "name": "Frontend Engineer Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/frontend.md",
+      "version": "1.0.0",
+      "tags": ["role", "frontend"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Frontend Engineer identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-backend",
+      "name": "Backend Engineer Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/backend.md",
+      "version": "1.0.0",
+      "tags": ["role", "backend"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Backend Engineer identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-ai-ml",
+      "name": "AI/ML Engineer Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/ai-ml.md",
+      "version": "1.0.0",
+      "tags": ["role", "ai-ml"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding AI/ML Engineer identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-reviewer",
+      "name": "Reviewer Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/reviewer.md",
+      "version": "1.0.0",
+      "tags": ["role", "reviewer"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Reviewer identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-debugger",
+      "name": "Debugger Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/debugger.md",
+      "version": "1.0.0",
+      "tags": ["role", "debugger"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Debugger identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-documentation",
+      "name": "Documentation Engineer Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/documentation.md",
+      "version": "1.0.0",
+      "tags": ["role", "documentation-engineer"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Documentation Engineer identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-deployment",
+      "name": "Deployment Engineer Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/deployment.md",
+      "version": "1.0.0",
+      "tags": ["role", "deployment-engineer"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Deployment Engineer identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-role-researcher",
+      "name": "Technical Researcher Role Prompt",
+      "category": "prompt",
+      "path": "prompts/roles/researcher.md",
+      "version": "1.0.0",
+      "tags": ["role", "technical-researcher"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Role prompt binding Technical Researcher identity, responsibilities, and constraints."
+    },
+    {
+      "id": "prompt-workflow-create-project",
+      "name": "Create Project Workflow Prompt",
+      "category": "prompt",
+      "path": "prompts/workflows/create-project.md",
+      "version": "1.0.0",
+      "tags": ["workflow", "create-project", "scaffold"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Workflow prompt framing the create-project execution context."
+    },
+    {
+      "id": "prompt-workflow-debug",
+      "name": "Debug Workflow Prompt",
+      "category": "prompt",
+      "path": "prompts/workflows/debug.md",
+      "version": "1.0.0",
+      "tags": ["workflow", "debug"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Workflow prompt framing the debug execution context."
+    },
+    {
+      "id": "prompt-workflow-feature",
+      "name": "Feature Workflow Prompt",
+      "category": "prompt",
+      "path": "prompts/workflows/feature.md",
+      "version": "1.0.0",
+      "tags": ["workflow", "feature"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Workflow prompt framing the feature development execution context."
+    },
+    {
+      "id": "prompt-workflow-research",
+      "name": "Research Workflow Prompt",
+      "category": "prompt",
+      "path": "prompts/workflows/research.md",
+      "version": "1.0.0",
+      "tags": ["workflow", "research"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Workflow prompt framing the technical research execution context."
+    },
+    {
+      "id": "prompt-workflow-review",
+      "name": "Review Workflow Prompt",
+      "category": "prompt",
+      "path": "prompts/workflows/review.md",
+      "version": "1.0.0",
+      "tags": ["workflow", "review"],
+      "dependencies": [{ "id": "prompt-system", "version": ">=1.0.0" }],
+      "status": "active",
+      "description": "Workflow prompt framing the code review execution context."
+    }
+  ]
+}

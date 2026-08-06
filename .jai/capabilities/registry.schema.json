@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jai.ai/schemas/capability-registry.schema.json",
+  "title": "CapabilityRegistrySchema",
+  "description": "JSON Schema validating the unified capability discovery registry and category index files in JAI AI Development OS",
+  "type": "object",
+  "required": ["version", "description", "capabilities"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URI or relative path to the schema definition"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Optional category index identifier (e.g. mcp-index, skills-index)"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["skill", "workflow", "template", "mcp", "role", "prompt"],
+      "description": "Optional category classification for category index files"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "SemVer version of the capability registry format"
+    },
+    "description": {
+      "type": "string",
+      "description": "High-level summary of the capability registry or category index"
+    },
+    "indexes": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Optional map of category index file pointers (present in master capabilities/registry.json)"
+    },
+    "capabilities": {
+      "type": "array",
+      "description": "List of capability entries matching capability.schema.json",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "category", "path", "version", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$",
+            "description": "Unique lowercase-hyphenated capability identifier."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable display name."
+          },
+          "category": {
+            "type": "string",
+            "enum": ["skill", "workflow", "template", "mcp", "role", "prompt"],
+            "description": "Capability category for discovery routing."
+          },
+          "path": {
+            "type": "string",
+            "description": "Relative path from repository root to capability manifest or entry file."
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$",
+            "description": "SemVer version string (major.minor.patch)."
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Searchable keyword tags for filter-based lookup."
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "version"],
+              "properties": {
+                "id": { "type": "string" },
+                "version": { "type": "string" }
+              },
+              "additionalProperties": false
+            },
+            "description": "Declared capability dependencies with SemVer version constraints."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "deprecated", "draft"],
+            "description": "Lifecycle status of the capability."
+          },
+          "description": {
+            "type": "string",
+            "description": "Short description of capability purpose."
+          },
+          "roles": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "AI Role IDs that activate or own this capability."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
