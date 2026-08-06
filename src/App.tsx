@@ -1,7 +1,7 @@
 import React from 'react';
 import { useGameStore } from './store/useGameStore';
 import { GameEngine } from './engine/GameEngine';
-import { VEHICLES } from './data/gameData';
+import { VEHICLES, TRACKS } from './data/gameData';
 import { Navbar } from './components/ui/Navbar';
 import { AchievementPopup } from './components/ui/AchievementPopup';
 import { TouchControls } from './components/mobile/TouchControls';
@@ -23,6 +23,7 @@ export default function App() {
     setScreen,
     gameMode,
     selectedVehicleId,
+    selectedTrackId,
     updateLiveTelemetry,
     addRunCoins,
     finishRun,
@@ -38,7 +39,9 @@ export default function App() {
   React.useEffect(() => {
     if (currentScreen === 'PLAYING' && gameContainerRef.current) {
       const vehConfig = VEHICLES.find((v) => v.id === selectedVehicleId) || VEHICLES[0];
-      const engine = new GameEngine(vehConfig);
+      const trackConfig = TRACKS.find((t) => t.id === selectedTrackId) || TRACKS[0];
+
+      const engine = new GameEngine(vehConfig, trackConfig);
       gameEngineRef.current = engine;
 
       const seed = gameMode === 'DAILY_CHALLENGE' ? new Date().toISOString().split('T')[0] : Date.now();
@@ -69,7 +72,7 @@ export default function App() {
         gameEngineRef.current = null;
       }
     };
-  }, [currentScreen, selectedVehicleId, gameMode, updateLiveTelemetry, addRunCoins, finishRun]);
+  }, [currentScreen, selectedVehicleId, selectedTrackId, gameMode, updateLiveTelemetry, addRunCoins, finishRun]);
 
   const handlePause = () => {
     if (gameEngineRef.current) {

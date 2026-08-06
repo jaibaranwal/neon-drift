@@ -3,7 +3,7 @@ import { InputManager } from './input/InputManager';
 import { ThreeRenderer } from './render/ThreeRenderer';
 import { audioEngine } from './audio/AudioEngine';
 import { TrackSpawner, TrackEntity } from './track/TrackSpawner';
-import { GameMode, TransformSnapshot, VehicleConfig } from '../types/game';
+import { GameMode, TransformSnapshot, VehicleConfig, TrackConfig } from '../types/game';
 
 export interface GameEngineCallbacks {
   onScoreUpdate: (score: number, multiplier: number, speed: number, nitro: number) => void;
@@ -28,10 +28,10 @@ export class GameEngine {
   private timeRemaining: number = 60; // For Time Trial mode
   private maxComboReached: number = 1;
 
-  constructor(vehicleConfig: VehicleConfig) {
+  constructor(vehicleConfig: VehicleConfig, trackConfig?: TrackConfig) {
     this.physics = new VehiclePhysics(vehicleConfig);
     this.inputManager = new InputManager();
-    this.renderer = new ThreeRenderer();
+    this.renderer = new ThreeRenderer(trackConfig);
     this.trackSpawner = new TrackSpawner();
     this.renderer.setVehicle(vehicleConfig);
   }
@@ -149,6 +149,16 @@ export class GameEngine {
       const overlapX = Math.abs(px - e.x) < (pWidth + e.width) / 2;
       const overlapZ = Math.abs(pz - e.z) < (pDepth + e.depth) / 2;
 
+      // Near Miss Check for Traffic Cars
+      if (e.type === 'TRAFFIC_CAR' && !overlapX && Math.abs(pz - e.z) < 2.0) {
+        const dist = Math.abs(px - e.x);
+        if (dist > (pWidth + e.width) / 2 && dist < 2.5 && snapshot.speed > 25) {
+          e.collected = true; // Mark so near miss only triggers once per traffic car
+          this.physics.registerNearMiss();
+          audioEngine.playCoinSound();
+        }
+      }
+
       if (overlapX && overlapZ) {
         if (e.type === 'COIN') {
           e.collected = true;
@@ -157,6 +167,18 @@ export class GameEngine {
           if (this.callbacks) {
             this.callbacks.onCoinCollected(this.physics.coinsCollected);
           }
+        } else if (e.type === 'SPEED_PAD') {
+          e.collected = true;
+          this.physics.speed = Math.min(75, this.physics.speed + 20);
+          this.physics.nitroGauge = 100;
+          audioEngine.playNitroSound();
+          this.renderer.triggerScreenShake(0.3);
+        } else if (e.type === 'EMP_ZONE') {
+          e.collected = true;
+          this.physics.nitroGauge = 0;
+          this.physics.speed *= 0.7;
+          audioEngine.playCrashSound();
+          this.renderer.triggerScreenShake(0.5);
         } else if (e.type === 'CHECKPOINT') {
           e.collected = true;
           this.timeRemaining += 15;

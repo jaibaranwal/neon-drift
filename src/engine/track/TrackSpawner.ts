@@ -1,6 +1,6 @@
 import { SeededRNG } from '../../utils/SeededRNG';
 
-export type ObstacleType = 'TRAFFIC_CAR' | 'NEON_BARRIER' | 'COIN' | 'CHECKPOINT';
+export type ObstacleType = 'TRAFFIC_CAR' | 'NEON_BARRIER' | 'COIN' | 'CHECKPOINT' | 'SPEED_PAD' | 'EMP_ZONE';
 
 export interface TrackEntity {
   id: string;
@@ -44,7 +44,7 @@ export class TrackSpawner {
     // 3. Spawn new track entities ahead of player
     while (this.nextSpawnZ < playerZ + 400) {
       this.spawnChunk(this.nextSpawnZ);
-      this.nextSpawnZ += this.rng.nextRange(35, 60);
+      this.nextSpawnZ += this.rng.nextRange(30, 50);
     }
 
     return this.entities;
@@ -54,7 +54,7 @@ export class TrackSpawner {
     const lanes = [-4.5, -1.5, 1.5, 4.5];
     const roll = this.rng.next();
 
-    if (roll < 0.45) {
+    if (roll < 0.35) {
       // Spawn Traffic Car
       const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
       this.entities.push({
@@ -67,7 +67,7 @@ export class TrackSpawner {
         depth: 3.8,
         speedZ: this.rng.nextRange(15, 28),
       });
-    } else if (roll < 0.70) {
+    } else if (roll < 0.55) {
       // Spawn Neon Barrier
       const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
       this.entities.push({
@@ -79,6 +79,34 @@ export class TrackSpawner {
         width: 2.2,
         depth: 1.0,
         speedZ: 0,
+      });
+    } else if (roll < 0.75) {
+      // Spawn Speed Boost Pad
+      const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
+      this.entities.push({
+        id: `boost_${this.idCounter++}`,
+        type: 'SPEED_PAD',
+        x: lane,
+        y: 0.05,
+        z: zPos,
+        width: 2.4,
+        depth: 4.0,
+        speedZ: 0,
+        collected: false,
+      });
+    } else if (roll < 0.85) {
+      // Spawn EMP Hazard Zone
+      const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
+      this.entities.push({
+        id: `emp_${this.idCounter++}`,
+        type: 'EMP_ZONE',
+        x: lane,
+        y: 0.05,
+        z: zPos,
+        width: 3.0,
+        depth: 5.0,
+        speedZ: 0,
+        collected: false,
       });
     } else {
       // Spawn Coin Line
