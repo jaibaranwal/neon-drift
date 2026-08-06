@@ -12,6 +12,7 @@ export interface TrackEntity {
   depth: number;
   speedZ: number; // Speed for traffic vehicles
   collected?: boolean;
+  nearMissTriggered?: boolean;
 }
 
 export class TrackSpawner {
@@ -44,7 +45,7 @@ export class TrackSpawner {
     // 3. Spawn new track entities ahead of player
     while (this.nextSpawnZ < playerZ + 400) {
       this.spawnChunk(this.nextSpawnZ);
-      this.nextSpawnZ += this.rng.nextRange(30, 50);
+      this.nextSpawnZ += this.rng.nextRange(35, 55);
     }
 
     return this.entities;
@@ -63,8 +64,8 @@ export class TrackSpawner {
         x: lane,
         y: 0.6,
         z: zPos,
-        width: 1.8,
-        depth: 3.8,
+        width: 1.6,
+        depth: 3.4,
         speedZ: this.rng.nextRange(15, 28),
       });
     } else if (roll < 0.55) {
@@ -76,8 +77,8 @@ export class TrackSpawner {
         x: lane,
         y: 0.5,
         z: zPos,
-        width: 2.2,
-        depth: 1.0,
+        width: 1.8,
+        depth: 0.8,
         speedZ: 0,
       });
     } else if (roll < 0.75) {
@@ -89,8 +90,8 @@ export class TrackSpawner {
         x: lane,
         y: 0.05,
         z: zPos,
-        width: 2.4,
-        depth: 4.0,
+        width: 2.2,
+        depth: 3.5,
         speedZ: 0,
         collected: false,
       });
@@ -103,8 +104,8 @@ export class TrackSpawner {
         x: lane,
         y: 0.05,
         z: zPos,
-        width: 3.0,
-        depth: 5.0,
+        width: 2.5,
+        depth: 4.0,
         speedZ: 0,
         collected: false,
       });
@@ -118,8 +119,8 @@ export class TrackSpawner {
           x: lane,
           y: 0.8,
           z: zPos + i * 4,
-          width: 1.0,
-          depth: 1.0,
+          width: 0.8,
+          depth: 0.8,
           speedZ: 0,
           collected: false,
         });

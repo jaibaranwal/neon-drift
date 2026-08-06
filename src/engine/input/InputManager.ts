@@ -9,6 +9,10 @@ export class InputManager {
   private touchNitro: boolean = false;
   private sequenceNumber: number = 0;
 
+  // Steering & Throttle Damping State
+  private smoothedSteer: number = 0;
+  private lastTimestamp: number = performance.now();
+
   constructor() {
     if (typeof window !== 'undefined') {
       window.addEventListener('keydown', (e) => this.onKeyDown(e));
@@ -46,11 +50,14 @@ export class InputManager {
 
   public getCurrentFrame(): InputFrame {
     this.sequenceNumber++;
+    const now = performance.now();
+    const dt = Math.min(0.05, (now - this.lastTimestamp) / 1000);
+    this.lastTimestamp = now;
 
-    // Keyboard inputs
-    let steer = 0;
-    if (this.keys['KeyA'] || this.keys['ArrowLeft']) steer -= 1;
-    if (this.keys['KeyD'] || this.keys['ArrowRight']) steer += 1;
+    // Keyboard raw inputs
+    let targetSteer = 0;
+    if (this.keys['KeyA'] || this.keys['ArrowLeft']) targetSteer -= 1;
+    if (this.keys['KeyD'] || this.keys['ArrowRight']) targetSteer += 1;
 
     let throttle = 0;
     if (this.keys['KeyW'] || this.keys['ArrowUp']) throttle = 1;
@@ -62,14 +69,18 @@ export class InputManager {
     const nitro = !!(this.keys['ShiftLeft'] || this.keys['ShiftRight'] || this.touchNitro);
 
     // Merge touch control inputs
-    if (this.touchSteer !== 0) steer = this.touchSteer;
+    if (this.touchSteer !== 0) targetSteer = this.touchSteer;
     if (this.touchThrottle > 0) throttle = this.touchThrottle;
     if (this.touchBrake > 0) brake = this.touchBrake;
 
+    // Smooth Steering Interpolation (Damping)
+    const steerSpeed = targetSteer !== 0 ? 12.0 : 16.0;
+    this.smoothedSteer += (targetSteer - this.smoothedSteer) * Math.min(1, steerSpeed * (dt || 0.016));
+
     return {
       sequence: this.sequenceNumber,
-      timestamp: performance.now(),
-      steering: steer,
+      timestamp: now,
+      steering: this.smoothedSteer,
       throttle,
       brake,
       handbrake,

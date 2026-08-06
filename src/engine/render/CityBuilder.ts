@@ -69,13 +69,16 @@ export class CityBuilder {
     return group;
   }
 
-  public static populateCityBuildings(scene: THREE.Scene, config: TrackConfig) {
+  public static populateCityBuildings(
+    scene: THREE.Scene,
+    config: TrackConfig
+  ): { cityGroup: THREE.Group; sunGroup: THREE.Group } {
     const cityGroup = new THREE.Group();
 
     // Retro Sun on Horizon
     const sunGroup = CityBuilder.createRetroSun(config.environment.sunColor || '#ffaa00');
     sunGroup.position.set(0, 30, 600);
-    cityGroup.add(sunGroup);
+    scene.add(sunGroup);
 
     // Populate Left & Right Skyscrapers
     const buildingColors = config.environment.buildingColors;
@@ -99,5 +102,6 @@ export class CityBuilder {
     }
 
     scene.add(cityGroup);
+    return { cityGroup, sunGroup };
   }
 }

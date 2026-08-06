@@ -82,7 +82,7 @@ export class GameEngine {
   public stop() {
     this.isRunning = false;
     this.isPaused = false;
-    audioEngine.stopMusic();
+    audioEngine.stopAllAudio();
   }
 
   private loop = (time: number) => {
@@ -140,8 +140,8 @@ export class GameEngine {
   private checkCollisions(snapshot: TransformSnapshot, entities: TrackEntity[]) {
     const px = snapshot.position.x;
     const pz = snapshot.position.z;
-    const pWidth = 1.8;
-    const pDepth = 3.8;
+    const pWidth = 1.6;
+    const pDepth = 3.4;
 
     for (const e of entities) {
       if (e.collected) continue;
@@ -149,11 +149,11 @@ export class GameEngine {
       const overlapX = Math.abs(px - e.x) < (pWidth + e.width) / 2;
       const overlapZ = Math.abs(pz - e.z) < (pDepth + e.depth) / 2;
 
-      // Near Miss Check for Traffic Cars
-      if (e.type === 'TRAFFIC_CAR' && !overlapX && Math.abs(pz - e.z) < 2.0) {
+      // Near Miss Check for Traffic Cars (uses nearMissTriggered so car remains collidable)
+      if (e.type === 'TRAFFIC_CAR' && !e.nearMissTriggered && !overlapX && Math.abs(pz - e.z) < 2.0) {
         const dist = Math.abs(px - e.x);
         if (dist > (pWidth + e.width) / 2 && dist < 2.5 && snapshot.speed > 25) {
-          e.collected = true; // Mark so near miss only triggers once per traffic car
+          e.nearMissTriggered = true;
           this.physics.registerNearMiss();
           audioEngine.playCoinSound();
         }
@@ -195,8 +195,7 @@ export class GameEngine {
           this.renderer.triggerScreenShake(0.8);
           audioEngine.playCrashSound();
 
-          if (this.mode === 'DAILY_CHALLENGE' || this.mode === 'ENDLESS') {
-            // Endless mode / Daily mode ends on hard crash at high speed if fatal crash rule applies
+          if (this.mode === 'DAILY_CHALLENGE' || this.mode === 'ENDLESS' || this.mode === 'CAREER') {
             if (snapshot.speed > 35) {
               this.gameOver();
               return;

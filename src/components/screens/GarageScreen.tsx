@@ -9,10 +9,14 @@ export const GarageScreen: React.FC = () => {
   const [activeCarId, setActiveCarId] = React.useState(selectedVehicleId);
   const canvasRef = React.useRef<HTMLDivElement>(null);
   const rendererRef = React.useRef<ThreeRenderer | null>(null);
+  const animFrameRef = React.useRef<number | null>(null);
 
   const activeCar = VEHICLES.find((v) => v.id === activeCarId) || VEHICLES[0];
   const isUnlocked = progress.unlockedVehicles.includes(activeCar.id);
   const isEquipped = selectedVehicleId === activeCar.id;
+
+  // Render loop state
+  const rotAngleRef = React.useRef(0);
 
   React.useEffect(() => {
     if (canvasRef.current && !rendererRef.current) {
@@ -20,8 +24,39 @@ export const GarageScreen: React.FC = () => {
       renderer.init(canvasRef.current);
       renderer.setVehicle(activeCar);
       rendererRef.current = renderer;
+
+      // Start 3D Car Orbit Render Loop
+      const renderLoop = () => {
+        if (rendererRef.current) {
+          rotAngleRef.current += 0.015;
+          rendererRef.current.update(
+            {
+              sequence: 0,
+              timestamp: performance.now(),
+              position: { x: 0, y: 0, z: 0 },
+              velocity: { x: 0, y: 0, z: 0 },
+              rotationY: rotAngleRef.current,
+              driftAngle: 0,
+              speed: 0,
+              isDrifting: false,
+              nitroGauge: 100,
+              score: 0,
+              multiplier: 1,
+              nearMissCount: 0,
+            },
+            0.016
+          );
+        }
+        animFrameRef.current = requestAnimationFrame(renderLoop);
+      };
+
+      renderLoop();
     }
+
     return () => {
+      if (animFrameRef.current) {
+        cancelAnimationFrame(animFrameRef.current);
+      }
       if (rendererRef.current) {
         rendererRef.current.destroy();
         rendererRef.current = null;

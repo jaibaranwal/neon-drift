@@ -13,13 +13,22 @@ export const Navbar: React.FC = () => {
     updateSettings({ masterVolume: muted ? 0 : 0.8 });
   };
 
+  const handleGoHome = () => {
+    audioEngine.stopAllAudio();
+    setScreen('MENU');
+  };
+
+  const handleGoSettings = () => {
+    setScreen('SETTINGS');
+  };
+
   if (currentScreen === 'PLAYING' || currentScreen === 'LOADING') {
     return null;
   }
 
   return (
     <nav className="w-full h-16 px-6 glass-panel fixed top-0 left-0 z-40 flex items-center justify-between border-b border-cyan-500/20">
-      <div className="flex items-center gap-3 cursor-pointer" onClick={() => setScreen('MENU')}>
+      <div className="flex items-center gap-3 cursor-pointer" onClick={handleGoHome}>
         <h1 className="text-2xl font-extrabold tracking-wider neon-text-cyan font-orbitron">
           NEON DRIFT
         </h1>
@@ -38,7 +47,7 @@ export const Navbar: React.FC = () => {
         {/* Home Button */}
         {currentScreen !== 'MENU' && (
           <button
-            onClick={() => setScreen('MENU')}
+            onClick={handleGoHome}
             className="p-2 rounded-lg bg-cyan-950/40 hover:bg-cyan-800/40 text-cyan-400 border border-cyan-500/30 transition-all duration-200"
             title="Main Menu"
           >
@@ -57,7 +66,7 @@ export const Navbar: React.FC = () => {
 
         {/* Settings Shortcut */}
         <button
-          onClick={() => setScreen('SETTINGS')}
+          onClick={handleGoSettings}
           className="p-2 rounded-lg bg-cyan-950/40 hover:bg-cyan-800/40 text-cyan-400 border border-cyan-500/30 transition-all duration-200"
           title="Settings"
         >

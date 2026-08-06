@@ -26,7 +26,7 @@ export class AudioEngine {
   private isMusicPlaying: boolean = false;
 
   constructor() {
-    // AudioContext will be initialized on first user interaction to satisfy browser autoplay policies
+    // AudioContext will be initialized on first user interaction
   }
 
   public init() {
@@ -278,6 +278,16 @@ export class AudioEngine {
     this.isMusicPlaying = false;
   }
 
+  public stopAllAudio() {
+    this.stopMusic();
+    if (this.ctx) {
+      const now = this.ctx.currentTime;
+      if (this.engineGain) this.engineGain.gain.setValueAtTime(0, now);
+      if (this.driftGain) this.driftGain.gain.setValueAtTime(0, now);
+      if (this.sfxGain) this.sfxGain.gain.setValueAtTime(0, now);
+    }
+  }
+
   private tickMusicStep() {
     if (!this.ctx || !this.musicGain || this.isMuted) return;
     const now = this.ctx.currentTime;
@@ -287,7 +297,7 @@ export class AudioEngine {
 
     const step = this.musicStep % 16;
     
-    // Synth Bass line (on beats & 16ths)
+    // Synth Bass line
     if (step % 2 === 0) {
       const bassFreq = bassNotes[(step / 2) % bassNotes.length];
       const osc = this.ctx.createOscillator();
@@ -331,7 +341,7 @@ export class AudioEngine {
       osc.stop(now + 0.15);
     }
 
-    // Kick Drum (steps 0, 4, 8, 12)
+    // Kick Drum
     if (step % 4 === 0) {
       const kickOsc = this.ctx.createOscillator();
       const kickGain = this.ctx.createGain();

@@ -15,6 +15,21 @@ export class ThreeRenderer {
   private vehicleGroup: THREE.Group | null = null;
   private particleSystem: ParticleSystem;
   private roadGridGroup: THREE.Group;
+  private sunGroup: THREE.Group | null = null;
+  private cityGroup: THREE.Group | null = null;
+
+  // Dynamic Road Meshes for infinite looping
+  private roadTile1: THREE.Mesh;
+  private roadTile2: THREE.Mesh;
+  private railLeft1: THREE.Mesh;
+  private railRight1: THREE.Mesh;
+  private railLeft2: THREE.Mesh;
+  private railRight2: THREE.Mesh;
+  private gridHelper: THREE.GridHelper;
+
+  // Lighting
+  private sunLight: THREE.DirectionalLight;
+  private cyanLight: THREE.DirectionalLight;
 
   // Camera settings
   private baseFOV: number = 65;
@@ -23,18 +38,74 @@ export class ThreeRenderer {
 
   constructor(trackConfig: TrackConfig = TRACKS[0]) {
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(new THREE.Color(trackConfig.environment.fogColor), 0.015);
+    this.scene.fog = new THREE.FogExp2(new THREE.Color(trackConfig.environment.fogColor), 0.005); // Mild fog for clear visibility
 
-    this.camera = new THREE.PerspectiveCamera(this.baseFOV, 16 / 9, 0.1, 1000);
+    this.camera = new THREE.PerspectiveCamera(this.baseFOV, 16 / 9, 0.1, 2000);
     this.particleSystem = new ParticleSystem();
     this.scene.add(this.particleSystem.getGroup());
 
     this.roadGridGroup = new THREE.Group();
     this.scene.add(this.roadGridGroup);
 
-    this.setupLighting(trackConfig);
-    this.setupSynthwaveGrid(trackConfig);
-    CityBuilder.populateCityBuildings(this.scene, trackConfig);
+    // 1. Setup Dynamic Lighting
+    const ambient = new THREE.AmbientLight(0x332244, 2.0);
+    this.scene.add(ambient);
+
+    this.sunLight = new THREE.DirectionalLight(new THREE.Color(trackConfig.environment.sunColor), 2.5);
+    this.sunLight.position.set(0, 60, 100);
+    this.scene.add(this.sunLight);
+
+    this.cyanLight = new THREE.DirectionalLight(new THREE.Color(trackConfig.environment.gridColor), 1.8);
+    this.cyanLight.position.set(50, 40, 50);
+    this.scene.add(this.cyanLight);
+
+    // 2. Setup Tiled Infinite Road & Grid
+    const gridColorHex = new THREE.Color(trackConfig.environment.gridColor);
+    this.gridHelper = new THREE.GridHelper(1000, 100, gridColorHex, 0x9d4edd);
+    this.gridHelper.position.y = -0.05;
+    this.roadGridGroup.add(this.gridHelper);
+
+    const tileLength = 1000;
+    const roadGeo = new THREE.PlaneGeometry(trackConfig.roadWidth, tileLength);
+    const roadMat = new THREE.MeshStandardMaterial({
+      color: 0x0a0a18,
+      roughness: 0.25,
+      metalness: 0.85,
+    });
+
+    this.roadTile1 = new THREE.Mesh(roadGeo, roadMat);
+    this.roadTile1.rotation.x = -Math.PI / 2;
+    this.roadTile1.position.z = tileLength / 2;
+
+    this.roadTile2 = new THREE.Mesh(roadGeo, roadMat);
+    this.roadTile2.rotation.x = -Math.PI / 2;
+    this.roadTile2.position.z = tileLength * 1.5;
+
+    this.roadGridGroup.add(this.roadTile1, this.roadTile2);
+
+    // Neon Guardrails
+    const railMat = new THREE.MeshBasicMaterial({ color: gridColorHex });
+    const railGeo = new THREE.BoxGeometry(0.4, 1.0, tileLength);
+
+    const halfW = trackConfig.roadWidth / 2;
+    this.railLeft1 = new THREE.Mesh(railGeo, railMat);
+    this.railLeft1.position.set(-halfW, 0.5, tileLength / 2);
+
+    this.railRight1 = new THREE.Mesh(railGeo, railMat);
+    this.railRight1.position.set(halfW, 0.5, tileLength / 2);
+
+    this.railLeft2 = new THREE.Mesh(railGeo, railMat);
+    this.railLeft2.position.set(-halfW, 0.5, tileLength * 1.5);
+
+    this.railRight2 = new THREE.Mesh(railGeo, railMat);
+    this.railRight2.position.set(halfW, 0.5, tileLength * 1.5);
+
+    this.roadGridGroup.add(this.railLeft1, this.railRight1, this.railLeft2, this.railRight2);
+
+    // 3. City Skyscrapers & Retro Sun
+    const cityData = CityBuilder.populateCityBuildings(this.scene, trackConfig);
+    this.cityGroup = cityData.cityGroup;
+    this.sunGroup = cityData.sunGroup;
   }
 
   public init(container: HTMLElement) {
@@ -46,7 +117,7 @@ export class ThreeRenderer {
     this.renderer.setSize(width, height);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.2;
+    this.renderer.toneMappingExposure = 1.3;
 
     container.appendChild(this.renderer.domElement);
 
@@ -66,50 +137,6 @@ export class ThreeRenderer {
     this.renderer.setSize(width, height);
   };
 
-  private setupLighting(trackConfig: TrackConfig) {
-    const ambient = new THREE.AmbientLight(0x221133, 1.5);
-    this.scene.add(ambient);
-
-    const sunLight = new THREE.DirectionalLight(new THREE.Color(trackConfig.environment.sunColor), 2.0);
-    sunLight.position.set(0, 50, -100);
-    this.scene.add(sunLight);
-
-    const cyanLight = new THREE.DirectionalLight(new THREE.Color(trackConfig.environment.gridColor), 1.5);
-    cyanLight.position.set(50, 30, 50);
-    this.scene.add(cyanLight);
-  }
-
-  private setupSynthwaveGrid(trackConfig: TrackConfig) {
-    const gridColorHex = new THREE.Color(trackConfig.environment.gridColor);
-    const gridHelper = new THREE.GridHelper(600, 100, gridColorHex, 0x9d4edd);
-    gridHelper.position.y = -0.05;
-    this.roadGridGroup.add(gridHelper);
-
-    // Road Track Surface with Glossy Metallic Finish
-    const roadGeo = new THREE.PlaneGeometry(trackConfig.roadWidth, 1200);
-    const roadMat = new THREE.MeshStandardMaterial({
-      color: 0x070714,
-      roughness: 0.25,
-      metalness: 0.85,
-    });
-    const roadMesh = new THREE.Mesh(roadGeo, roadMat);
-    roadMesh.rotation.x = -Math.PI / 2;
-    roadMesh.position.z = 550;
-    this.roadGridGroup.add(roadMesh);
-
-    // Neon Guardrails
-    const railMat = new THREE.MeshBasicMaterial({ color: gridColorHex });
-    const railGeo = new THREE.BoxGeometry(0.3, 0.8, 1200);
-
-    const railLeft = new THREE.Mesh(railGeo, railMat);
-    railLeft.position.set(-trackConfig.roadWidth / 2, 0.4, 550);
-
-    const railRight = new THREE.Mesh(railGeo, railMat);
-    railRight.position.set(trackConfig.roadWidth / 2, 0.4, 550);
-
-    this.roadGridGroup.add(railLeft, railRight);
-  }
-
   public setVehicle(config: VehicleConfig) {
     if (this.vehicleGroup) {
       this.scene.remove(this.vehicleGroup);
@@ -123,7 +150,38 @@ export class ThreeRenderer {
   }
 
   public update(snapshot: TransformSnapshot, dt: number) {
-    // 1. Update Vehicle Position & Heading
+    const carZ = snapshot.position.z;
+    const tileLength = 1000;
+
+    // 1. Endless Road Tile Relocation
+    if (carZ > this.roadTile1.position.z + tileLength / 2) {
+      this.roadTile1.position.z += tileLength * 2;
+      this.railLeft1.position.z += tileLength * 2;
+      this.railRight1.position.z += tileLength * 2;
+    }
+    if (carZ > this.roadTile2.position.z + tileLength / 2) {
+      this.roadTile2.position.z += tileLength * 2;
+      this.railLeft2.position.z += tileLength * 2;
+      this.railRight2.position.z += tileLength * 2;
+    }
+
+    this.gridHelper.position.z = Math.floor(carZ / 10) * 10;
+
+    // 2. Dynamically shift directional lights and retro sun ahead of the car
+    this.sunLight.position.z = carZ + 150;
+    this.cyanLight.position.z = carZ + 100;
+    if (this.sunGroup) {
+      this.sunGroup.position.z = carZ + 550;
+    }
+    if (this.cityGroup) {
+      this.cityGroup.children.forEach((b) => {
+        if (b.position.z < carZ - 50) {
+          b.position.z += 1050;
+        }
+      });
+    }
+
+    // 3. Update Vehicle Position & Heading
     if (this.vehicleGroup) {
       this.vehicleGroup.position.set(snapshot.position.x, snapshot.position.y, snapshot.position.z);
       this.vehicleGroup.rotation.y = snapshot.rotationY;
@@ -133,7 +191,7 @@ export class ThreeRenderer {
       this.vehicleGroup.rotation.z = rollAngle;
     }
 
-    // 2. Particle Effects Emitter
+    // 4. Particle Effects Emitter
     const carPos = new THREE.Vector3(snapshot.position.x, snapshot.position.y, snapshot.position.z);
     if (snapshot.isDrifting) {
       const tireOffsetLeft = new THREE.Vector3(-0.9, 0.1, -1.2).applyAxisAngle(new THREE.Vector3(0, 1, 0), snapshot.rotationY).add(carPos);
@@ -150,7 +208,7 @@ export class ThreeRenderer {
 
     this.particleSystem.update(dt);
 
-    // 3. Camera Smooth Spring Follow & FOV
+    // 5. Camera Smooth Spring Follow & FOV
     const cameraOffset = new THREE.Vector3(
       -Math.sin(snapshot.rotationY) * 7.5,
       3.2,
@@ -176,7 +234,7 @@ export class ThreeRenderer {
       this.screenShakeIntensity = Math.max(0, this.screenShakeIntensity - dt * 2);
     }
 
-    // 4. Render WebGL Frame
+    // 6. Render WebGL Frame
     if (this.renderer) {
       this.renderer.render(this.scene, this.camera);
     }
