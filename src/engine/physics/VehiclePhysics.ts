@@ -21,6 +21,7 @@ export class VehiclePhysics {
   public comboMultiplier: number = 1;
   public continuousDriftTime: number = 0;
   public coinsCollected: number = 0;
+  public nearMissCount: number = 0;
 
   // Vehicle specification stats
   private config: VehicleConfig;
@@ -46,6 +47,7 @@ export class VehiclePhysics {
     this.comboMultiplier = 1;
     this.continuousDriftTime = 0;
     this.coinsCollected = 0;
+    this.nearMissCount = 0;
   }
 
   public update(dt: number, input: InputFrame): TransformSnapshot {
@@ -149,7 +151,13 @@ export class VehiclePhysics {
       nitroGauge: this.nitroGauge,
       score: this.currentScore,
       multiplier: this.comboMultiplier,
+      nearMissCount: this.nearMissCount,
     };
+  }
+
+  public registerNearMiss() {
+    this.nearMissCount++;
+    this.currentScore += 500 * this.comboMultiplier;
   }
 
   public breakCombo() {

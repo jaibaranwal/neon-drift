@@ -9,9 +9,10 @@ export type GameState =
   | 'LEADERBOARD'
   | 'ACHIEVEMENTS'
   | 'DAILY_CHALLENGE'
+  | 'CAREER'
   | 'SETTINGS';
 
-export type GameMode = 'ENDLESS' | 'TIME_TRIAL' | 'DAILY_CHALLENGE';
+export type GameMode = 'ENDLESS' | 'TIME_TRIAL' | 'DAILY_CHALLENGE' | 'CAREER';
 
 export interface VehicleConfig {
   id: string;
@@ -42,6 +43,7 @@ export interface TrackConfig {
     fogColor: string;
     skyColor: string;
     gridColor: string;
+    sunColor: string;
     buildingColors: string[];
   };
 }
@@ -69,6 +71,7 @@ export interface TransformSnapshot {
   nitroGauge: number;
   score: number;
   multiplier: number;
+  nearMissCount: number;
 }
 
 export interface INetworkAdapter {

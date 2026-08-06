@@ -1,0 +1,61 @@
+{
+  "start_time_iso": "2026-08-06T08:09:12.891062+00:00",
+  "finish_time_iso": "2026-08-06T08:09:12.938093+00:00",
+  "total_duration_ms": 47.03,
+  "retry_count": 0,
+  "success_count": 6,
+  "failure_count": 0,
+  "blocked_count": 0,
+  "success_rate_pct": 100.0,
+  "estimated_remaining_work_pct": 0.0,
+  "task_metrics": [
+    {
+      "task_id": "t1-research-plan",
+      "queue_time_ms": 0.0,
+      "execution_duration_ms": 0.1,
+      "retries": 0,
+      "success": true,
+      "role": "planner"
+    },
+    {
+      "task_id": "t2-architecture-spec",
+      "queue_time_ms": 0.0,
+      "execution_duration_ms": 0.1,
+      "retries": 0,
+      "success": true,
+      "role": "architect"
+    },
+    {
+      "task_id": "t3-scaffold-setup",
+      "queue_time_ms": 0.0,
+      "execution_duration_ms": 0.1,
+      "retries": 0,
+      "success": true,
+      "role": "reviewer"
+    },
+    {
+      "task_id": "t4-core-implementation",
+      "queue_time_ms": 0.0,
+      "execution_duration_ms": 0.1,
+      "retries": 0,
+      "success": true,
+      "role": "reviewer"
+    },
+    {
+      "task_id": "t5-code-review",
+      "queue_time_ms": 0.0,
+      "execution_duration_ms": 0.1,
+      "retries": 0,
+      "success": true,
+      "role": "reviewer"
+    },
+    {
+      "task_id": "t6-final-verification",
+      "queue_time_ms": 0.0,
+      "execution_duration_ms": 0.1,
+      "retries": 0,
+      "success": true,
+      "role": "reviewer"
+    }
+  ]
+}

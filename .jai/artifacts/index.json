@@ -80,5 +80,52 @@
     "metadata": {
       "session_id": "sess_20260806_064137_b1d614ec"
     }
+  },
+  {
+    "artifact_id": "art_plans_20260806_080908_56d38dca",
+    "type": "plans",
+    "name": "Plan: Build and polish Neon Drift in",
+    "relative_path": ".jai/artifacts/plans/art_plans_20260806_080908_56d38dca.txt",
+    "created_at_iso": "2026-08-06T08:09:08.246427+00:00",
+    "size_bytes": 1478,
+    "metadata": {
+      "session_id": "sess_20260806_080908_8cf4fc5a",
+      "checkpoint_id": "chk_20260806_080908_9bbcfc47"
+    }
+  },
+  {
+    "artifact_id": "art_plans_20260806_080912_28912a5c",
+    "type": "plans",
+    "name": "Plan: Build and polish Neon Drift in",
+    "relative_path": ".jai/artifacts/plans/art_plans_20260806_080912_28912a5c.txt",
+    "created_at_iso": "2026-08-06T08:09:12.938258+00:00",
+    "size_bytes": 1478,
+    "metadata": {
+      "session_id": "sess_20260806_080912_c91f3214",
+      "checkpoint_id": "chk_20260806_080912_c37016c8"
+    }
+  },
+  {
+    "artifact_id": "art_reports_20260806_080912_bcd540da",
+    "type": "reports",
+    "name": "Report: Build and polish Neon Drift in",
+    "relative_path": ".jai/artifacts/reports/art_reports_20260806_080912_bcd540da.txt",
+    "created_at_iso": "2026-08-06T08:09:12.938921+00:00",
+    "size_bytes": 1286,
+    "metadata": {
+      "session_id": "sess_20260806_080912_c91f3214",
+      "success": true
+    }
+  },
+  {
+    "artifact_id": "art_logs_20260806_080912_561034e5",
+    "type": "logs",
+    "name": "Metrics: Build and polish Neon Drift in",
+    "relative_path": ".jai/artifacts/logs/art_logs_20260806_080912_561034e5.txt",
+    "created_at_iso": "2026-08-06T08:09:12.939400+00:00",
+    "size_bytes": 1429,
+    "metadata": {
+      "session_id": "sess_20260806_080912_c91f3214"
+    }
   }
 ]

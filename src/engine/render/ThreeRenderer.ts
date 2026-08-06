@@ -1,7 +1,9 @@
 import * as THREE from 'three';
-import { TransformSnapshot, VehicleConfig } from '../../types/game';
+import { TransformSnapshot, VehicleConfig, TrackConfig } from '../../types/game';
 import { VehicleMeshBuilder } from './VehicleMeshBuilder';
 import { ParticleSystem } from './ParticleSystem';
+import { CityBuilder } from './CityBuilder';
+import { TRACKS } from '../../data/gameData';
 
 export class ThreeRenderer {
   private container: HTMLElement | null = null;
@@ -19,9 +21,9 @@ export class ThreeRenderer {
   private targetFOV: number = 65;
   private screenShakeIntensity: number = 0;
 
-  constructor() {
+  constructor(trackConfig: TrackConfig = TRACKS[0]) {
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x050512, 0.015);
+    this.scene.fog = new THREE.FogExp2(new THREE.Color(trackConfig.environment.fogColor), 0.015);
 
     this.camera = new THREE.PerspectiveCamera(this.baseFOV, 16 / 9, 0.1, 1000);
     this.particleSystem = new ParticleSystem();
@@ -30,8 +32,9 @@ export class ThreeRenderer {
     this.roadGridGroup = new THREE.Group();
     this.scene.add(this.roadGridGroup);
 
-    this.setupLighting();
-    this.setupSynthwaveGrid();
+    this.setupLighting(trackConfig);
+    this.setupSynthwaveGrid(trackConfig);
+    CityBuilder.populateCityBuildings(this.scene, trackConfig);
   }
 
   public init(container: HTMLElement) {
@@ -63,46 +66,46 @@ export class ThreeRenderer {
     this.renderer.setSize(width, height);
   };
 
-  private setupLighting() {
+  private setupLighting(trackConfig: TrackConfig) {
     const ambient = new THREE.AmbientLight(0x221133, 1.5);
     this.scene.add(ambient);
 
-    const sunLight = new THREE.DirectionalLight(0xff00aa, 2.0);
+    const sunLight = new THREE.DirectionalLight(new THREE.Color(trackConfig.environment.sunColor), 2.0);
     sunLight.position.set(0, 50, -100);
     this.scene.add(sunLight);
 
-    const cyanLight = new THREE.DirectionalLight(0x00f3ff, 1.5);
+    const cyanLight = new THREE.DirectionalLight(new THREE.Color(trackConfig.environment.gridColor), 1.5);
     cyanLight.position.set(50, 30, 50);
     this.scene.add(cyanLight);
   }
 
-  private setupSynthwaveGrid() {
-    // Synthwave Grid Floor
-    const gridHelper = new THREE.GridHelper(400, 80, 0x00f3ff, 0x9d4edd);
+  private setupSynthwaveGrid(trackConfig: TrackConfig) {
+    const gridColorHex = new THREE.Color(trackConfig.environment.gridColor);
+    const gridHelper = new THREE.GridHelper(600, 100, gridColorHex, 0x9d4edd);
     gridHelper.position.y = -0.05;
     this.roadGridGroup.add(gridHelper);
 
-    // Road Track Surface
-    const roadGeo = new THREE.PlaneGeometry(14, 1000);
+    // Road Track Surface with Glossy Metallic Finish
+    const roadGeo = new THREE.PlaneGeometry(trackConfig.roadWidth, 1200);
     const roadMat = new THREE.MeshStandardMaterial({
       color: 0x070714,
-      roughness: 0.4,
-      metalness: 0.8,
+      roughness: 0.25,
+      metalness: 0.85,
     });
     const roadMesh = new THREE.Mesh(roadGeo, roadMat);
     roadMesh.rotation.x = -Math.PI / 2;
-    roadMesh.position.z = 450;
+    roadMesh.position.z = 550;
     this.roadGridGroup.add(roadMesh);
 
     // Neon Guardrails
-    const railMat = new THREE.MeshBasicMaterial({ color: 0x00f3ff });
-    const railGeo = new THREE.BoxGeometry(0.3, 0.8, 1000);
+    const railMat = new THREE.MeshBasicMaterial({ color: gridColorHex });
+    const railGeo = new THREE.BoxGeometry(0.3, 0.8, 1200);
 
     const railLeft = new THREE.Mesh(railGeo, railMat);
-    railLeft.position.set(-7, 0.4, 450);
+    railLeft.position.set(-trackConfig.roadWidth / 2, 0.4, 550);
 
     const railRight = new THREE.Mesh(railGeo, railMat);
-    railRight.position.set(7, 0.4, 450);
+    railRight.position.set(trackConfig.roadWidth / 2, 0.4, 550);
 
     this.roadGridGroup.add(railLeft, railRight);
   }
