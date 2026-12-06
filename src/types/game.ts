@@ -72,6 +72,7 @@ export interface TransformSnapshot {
   score: number;
   multiplier: number;
   nearMissCount: number;
+  distance?: number;
 }
 
 export interface INetworkAdapter {

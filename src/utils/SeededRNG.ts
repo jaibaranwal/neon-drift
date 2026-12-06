@@ -5,17 +5,17 @@ export class SeededRNG {
     if (typeof seed === 'string') {
       let h = 0;
       for (let i = 0; i < seed.length; i++) {
-        h = Math.imul(31, h) + seed.charCodeAt(i) | 0;
+        h = (Math.imul(31, h) + seed.charCodeAt(i)) >>> 0;
       }
-      this.seed = h;
+      this.seed = h % 233280;
     } else {
-      this.seed = seed;
+      this.seed = Math.abs(Math.floor(seed)) % 233280;
     }
   }
 
-  // Linear Congruential Generator
+  // Linear Congruential Generator (always returns [0, 1))
   public next(): number {
-    this.seed = (this.seed * 9301 + 49297) % 233280;
+    this.seed = ((this.seed * 9301 + 49297) % 233280 + 233280) % 233280;
     return this.seed / 233280;
   }
 
@@ -24,6 +24,7 @@ export class SeededRNG {
   }
 
   public nextInt(min: number, max: number): number {
-    return Math.floor(this.nextRange(min, max + 1));
+    const val = Math.floor(this.nextRange(min, max + 1));
+    return Math.max(min, Math.min(max, val));
   }
 }

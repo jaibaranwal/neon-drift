@@ -17,22 +17,36 @@ export interface TrackEntity {
 
 export class TrackSpawner {
   private entities: TrackEntity[] = [];
-  private nextSpawnZ: number = 50;
+  private nextSpawnZ: number = 80;
   private rng: SeededRNG;
   private idCounter: number = 0;
+  private roadWidth: number;
+  private lanes: number[];
 
-  constructor(seed: number | string = Date.now()) {
+  constructor(seed: number | string = Date.now(), roadWidth: number = 14) {
     this.rng = new SeededRNG(seed);
+    this.roadWidth = roadWidth;
+    this.lanes = this.computeLanes(roadWidth);
   }
 
-  public reset(seed: number | string = Date.now()) {
+  private computeLanes(roadWidth: number): number[] {
+    const usableHalf = Math.max(3.5, roadWidth / 2 - 2.0);
+    return [-usableHalf, -usableHalf / 3, usableHalf / 3, usableHalf];
+  }
+
+  public reset(seed: number | string = Date.now(), roadWidth?: number) {
     this.entities = [];
-    this.nextSpawnZ = 50;
+    this.nextSpawnZ = 80;
+    this.idCounter = 0;
     this.rng = new SeededRNG(seed);
+    if (roadWidth !== undefined) {
+      this.roadWidth = roadWidth;
+      this.lanes = this.computeLanes(roadWidth);
+    }
   }
 
   public update(playerZ: number, dt: number): TrackEntity[] {
-    // 1. Despawn entities far behind player
+    // 1. Despawn entities behind player camera
     this.entities = this.entities.filter((e) => e.z > playerZ - 30);
 
     // 2. Move active traffic entities
@@ -42,89 +56,121 @@ export class TrackSpawner {
       }
     });
 
-    // 3. Spawn new track entities ahead of player
-    while (this.nextSpawnZ < playerZ + 400) {
-      this.spawnChunk(this.nextSpawnZ);
-      this.nextSpawnZ += this.rng.nextRange(35, 55);
+    // 3. Progressive difficulty scaling based on distance traveled
+    const difficulty = Math.min(1, Math.max(0, playerZ / 4000));
+    const minSpacing = 44 - difficulty * 16; // 44m down to 28m
+    const maxSpacing = 60 - difficulty * 20; // 60m down to 40m
+
+    // 4. Spawn new track entities ahead of player
+    while (this.nextSpawnZ < playerZ + 420) {
+      this.spawnChunk(this.nextSpawnZ, difficulty);
+      this.nextSpawnZ += this.rng.nextRange(minSpacing, maxSpacing);
     }
 
     return this.entities;
   }
 
-  private spawnChunk(zPos: number) {
-    const lanes = [-4.5, -1.5, 1.5, 4.5];
+  private spawnChunk(zPos: number, difficulty: number) {
+    const laneCount = this.lanes.length;
+    const primaryLaneIdx = this.rng.nextInt(0, laneCount - 1);
+    const primaryLane = this.lanes[primaryLaneIdx];
     const roll = this.rng.next();
 
-    if (roll < 0.35) {
+    if (roll < 0.36 + difficulty * 0.08) {
       // Spawn Traffic Car
-      const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
       this.entities.push({
         id: `traffic_${this.idCounter++}`,
         type: 'TRAFFIC_CAR',
-        x: lane,
+        x: primaryLane,
         y: 0.6,
         z: zPos,
-        width: 1.6,
-        depth: 3.4,
-        speedZ: this.rng.nextRange(15, 28),
+        width: 1.8,
+        depth: 3.6,
+        speedZ: this.rng.nextRange(14, 24 + difficulty * 10),
       });
-    } else if (roll < 0.55) {
+
+      // Fair secondary spawn in a different lane as difficulty climbs (always leaves >= 2 open lanes)
+      if (this.rng.next() < 0.25 + difficulty * 0.35) {
+        const otherIdx = (primaryLaneIdx + this.rng.nextInt(1, laneCount - 1)) % laneCount;
+        const otherLane = this.lanes[otherIdx];
+        if (this.rng.next() < 0.55) {
+          this.entities.push({
+            id: `traffic_${this.idCounter++}`,
+            type: 'TRAFFIC_CAR',
+            x: otherLane,
+            y: 0.6,
+            z: zPos + this.rng.nextRange(4, 12),
+            width: 1.8,
+            depth: 3.6,
+            speedZ: this.rng.nextRange(14, 24 + difficulty * 10),
+          });
+        } else {
+          this.spawnCoinLine(otherLane, zPos, 3);
+        }
+      }
+    } else if (roll < 0.58 + difficulty * 0.06) {
       // Spawn Neon Barrier
-      const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
       this.entities.push({
         id: `barrier_${this.idCounter++}`,
         type: 'NEON_BARRIER',
-        x: lane,
+        x: primaryLane,
         y: 0.5,
         z: zPos,
-        width: 1.8,
-        depth: 0.8,
+        width: 2.0,
+        depth: 1.0,
         speedZ: 0,
       });
+
+      // Pair with coins or boost pad in a clearly separate lane
+      const safeIdx = (primaryLaneIdx + 2) % laneCount;
+      if (this.rng.next() < 0.5) {
+        this.spawnCoinLine(this.lanes[safeIdx], zPos, 3);
+      }
     } else if (roll < 0.75) {
       // Spawn Speed Boost Pad
-      const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
       this.entities.push({
         id: `boost_${this.idCounter++}`,
         type: 'SPEED_PAD',
-        x: lane,
+        x: primaryLane,
         y: 0.05,
         z: zPos,
-        width: 2.2,
-        depth: 3.5,
+        width: 2.4,
+        depth: 4.0,
         speedZ: 0,
         collected: false,
       });
-    } else if (roll < 0.85) {
+    } else if (roll < 0.86) {
       // Spawn EMP Hazard Zone
-      const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
       this.entities.push({
         id: `emp_${this.idCounter++}`,
         type: 'EMP_ZONE',
-        x: lane,
+        x: primaryLane,
         y: 0.05,
         z: zPos,
-        width: 2.5,
+        width: 2.6,
         depth: 4.0,
         speedZ: 0,
         collected: false,
       });
     } else {
       // Spawn Coin Line
-      const lane = lanes[this.rng.nextInt(0, lanes.length - 1)];
-      for (let i = 0; i < 5; i++) {
-        this.entities.push({
-          id: `coin_${this.idCounter++}`,
-          type: 'COIN',
-          x: lane,
-          y: 0.8,
-          z: zPos + i * 4,
-          width: 0.8,
-          depth: 0.8,
-          speedZ: 0,
-          collected: false,
-        });
-      }
+      this.spawnCoinLine(primaryLane, zPos, 5);
+    }
+  }
+
+  private spawnCoinLine(laneX: number, zPos: number, count: number) {
+    for (let i = 0; i < count; i++) {
+      this.entities.push({
+        id: `coin_${this.idCounter++}`,
+        type: 'COIN',
+        x: laneX,
+        y: 0.9,
+        z: zPos + i * 4.5,
+        width: 1.0,
+        depth: 1.0,
+        speedZ: 0,
+        collected: false,
+      });
     }
   }
 
@@ -135,8 +181,8 @@ export class TrackSpawner {
       x: 0,
       y: 2.0,
       z: zPos,
-      width: 14.0,
-      depth: 1.0,
+      width: this.roadWidth,
+      depth: 1.5,
       speedZ: 0,
       collected: false,
     };

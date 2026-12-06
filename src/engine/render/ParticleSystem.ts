@@ -6,6 +6,7 @@ export interface Particle {
   life: number;
   maxLife: number;
   startScale: number;
+  ownsMaterial: boolean;
 }
 
 export class ParticleSystem {
@@ -60,11 +61,12 @@ export class ParticleSystem {
       life: 0,
       maxLife: 0.4 + Math.random() * 0.3,
       startScale: scale,
+      ownsMaterial: true,
     });
   }
 
   public emitNitroFlame(position: THREE.Vector3, direction: THREE.Vector3) {
-    const mesh = new THREE.Mesh(this.sphereGeo, this.nitroMat);
+    const mesh = new THREE.Mesh(this.sphereGeo, this.nitroMat.clone());
     mesh.position.copy(position);
     const scale = 0.3 + Math.random() * 0.3;
     mesh.scale.set(scale, scale, scale);
@@ -80,26 +82,28 @@ export class ParticleSystem {
       life: 0,
       maxLife: 0.2 + Math.random() * 0.15,
       startScale: scale,
+      ownsMaterial: true,
     });
   }
 
   public emitSparks(position: THREE.Vector3) {
-    for (let i = 0; i < 8; i++) {
-      const mesh = new THREE.Mesh(this.sphereGeo, this.sparkMat);
+    for (let i = 0; i < 12; i++) {
+      const mesh = new THREE.Mesh(this.sphereGeo, this.sparkMat.clone());
       mesh.position.copy(position);
-      mesh.scale.set(0.15, 0.15, 0.15);
+      mesh.scale.set(0.2, 0.2, 0.2);
 
       this.group.add(mesh);
       this.particles.push({
         mesh,
         velocity: new THREE.Vector3(
-          (Math.random() - 0.5) * 10,
+          (Math.random() - 0.5) * 12,
           Math.random() * 8 + 2,
-          (Math.random() - 0.5) * 10
+          (Math.random() - 0.5) * 12
         ),
         life: 0,
-        maxLife: 0.3,
-        startScale: 0.15,
+        maxLife: 0.35,
+        startScale: 0.2,
+        ownsMaterial: true,
       });
     }
   }
@@ -111,7 +115,9 @@ export class ParticleSystem {
 
       if (p.life >= p.maxLife) {
         this.group.remove(p.mesh);
-        p.mesh.geometry.dispose();
+        if (p.ownsMaterial && p.mesh.material instanceof THREE.Material) {
+          p.mesh.material.dispose();
+        }
         this.particles.splice(i, 1);
         continue;
       }
@@ -119,10 +125,9 @@ export class ParticleSystem {
       const progress = p.life / p.maxLife;
       p.mesh.position.addScaledVector(p.velocity, dt);
 
-      // Fade out opacity and shrink scale
       const mat = p.mesh.material as THREE.MeshBasicMaterial;
       if (mat) {
-        mat.opacity = (1 - progress) * 0.8;
+        mat.opacity = (1 - progress) * 0.85;
       }
       const s = p.startScale * (1 + progress * 1.5);
       p.mesh.scale.set(s, s, s);
@@ -132,7 +137,18 @@ export class ParticleSystem {
   public clear() {
     this.particles.forEach((p) => {
       this.group.remove(p.mesh);
+      if (p.ownsMaterial && p.mesh.material instanceof THREE.Material) {
+        p.mesh.material.dispose();
+      }
     });
     this.particles = [];
+  }
+
+  public dispose() {
+    this.clear();
+    this.sphereGeo.dispose();
+    this.smokeMat.dispose();
+    this.nitroMat.dispose();
+    this.sparkMat.dispose();
   }
 }
