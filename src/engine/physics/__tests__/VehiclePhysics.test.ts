@@ -106,4 +106,46 @@ describe('VehiclePhysics', () => {
 
     expect(physics.comboMultiplier).toBe(1);
   });
+
+  it('steers visually left (+X) for negative steering and right (-X) for positive steering', () => {
+    for (let i = 0; i < 8; i++) {
+      physics.update(0.1, {
+        sequence: i,
+        timestamp: 1000 + i * 100,
+        steering: -1,
+        throttle: 1,
+        brake: 0,
+        handbrake: false,
+        nitro: false,
+      });
+    }
+    expect(physics.x).toBeGreaterThan(0);
+
+    physics.reset(0, 0);
+    for (let i = 0; i < 8; i++) {
+      physics.update(0.1, {
+        sequence: i,
+        timestamp: 1000 + i * 100,
+        steering: 1,
+        throttle: 1,
+        brake: 0,
+        handbrake: false,
+        nitro: false,
+      });
+    }
+    expect(physics.x).toBeLessThan(0);
+  });
+
+  it('supports braking and reverse when stopped', () => {
+    const snap = physics.update(0.5, {
+      sequence: 1,
+      timestamp: 1000,
+      steering: 0,
+      throttle: 0,
+      brake: 1,
+      handbrake: false,
+      nitro: false,
+    });
+    expect(snap.speed).toBeLessThan(0);
+  });
 });

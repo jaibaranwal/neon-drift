@@ -29,4 +29,15 @@ describe('SeededRNG & TrackSpawner', () => {
     expect(cp.type).toBe('CHECKPOINT');
     expect(cp.z).toBe(250);
   });
+
+  it('keeps spawned entities within custom narrow roadWidth bounds', () => {
+    const spawner = new TrackSpawner('narrow-seed', 11);
+    const entities = spawner.update(500, 0.016);
+    const nonCheckpoint = entities.filter((e) => e.type !== 'CHECKPOINT');
+
+    expect(nonCheckpoint.length).toBeGreaterThan(0);
+    for (const e of nonCheckpoint) {
+      expect(Math.abs(e.x)).toBeLessThanOrEqual(4.5);
+    }
+  });
 });

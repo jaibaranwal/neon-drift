@@ -62,4 +62,19 @@ describe('useGameStore', () => {
     expect(state.lastRunSummary?.isNewHighScore).toBe(true);
     expect(state.leaderboard.length).toBeGreaterThan(0);
   });
+
+  it('resets live telemetry cleanly for a new run', () => {
+    useGameStore.getState().updateLiveTelemetry(4200, 4, 150, 60, 820);
+    useGameStore.getState().addRunCoins(7);
+
+    useGameStore.getState().resetRunTelemetry();
+    const state = useGameStore.getState();
+
+    expect(state.liveScore).toBe(0);
+    expect(state.liveMultiplier).toBe(1);
+    expect(state.liveSpeedKmh).toBe(0);
+    expect(state.liveNitro).toBe(100);
+    expect(state.liveCoins).toBe(0);
+    expect(state.liveDistance).toBe(0);
+  });
 });
