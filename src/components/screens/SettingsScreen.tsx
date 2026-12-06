@@ -32,8 +32,8 @@ export const SettingsScreen: React.FC = () => {
   };
 
   return (
-    <div className="w-screen h-screen bg-[#05050d] text-white flex flex-col items-center justify-center relative overflow-hidden pt-16 p-6">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan-950/30 via-black to-black pointer-events-none" />
+    <div className="w-screen h-screen bg-[#05050d] text-white flex flex-col items-center justify-start md:justify-center relative overflow-y-auto pt-20 pb-8 px-4 md:px-6">
+      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cyan-950/30 via-black to-black pointer-events-none" />
 
       <div className="z-10 w-full max-w-xl glass-panel p-6 rounded-2xl neon-border-cyan bg-cyan-950/30 font-mono space-y-6">
         <div className="flex justify-between items-center border-b border-cyan-500/20 pb-4">

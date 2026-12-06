@@ -17,8 +17,20 @@
     <script type="module" src="/src/main.tsx"></script>
     <script>
       if ('serviceWorker' in navigator) {
+        const isLocalDev =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW reg error:', err));
+          if (isLocalDev) {
+            navigator.serviceWorker.getRegistrations().then((regs) => {
+              regs.forEach((reg) => reg.unregister());
+            });
+            if ('caches' in window) {
+              caches.keys().then((names) => names.forEach((n) => caches.delete(n)));
+            }
+          } else {
+            navigator.serviceWorker.register('/sw.js').catch((err) => console.log('SW reg error:', err));
+          }
         });
       }
     </script>

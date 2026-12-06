@@ -5,6 +5,16 @@ export interface ISaveStorageAdapter {
   clear(): Promise<void>;
 }
 
+export interface SavedLeaderboardEntry {
+  id: string;
+  playerName: string;
+  score: number;
+  mode: 'ENDLESS' | 'TIME_TRIAL' | 'DAILY_CHALLENGE' | 'CAREER';
+  vehicleId: string;
+  maxCombo: number;
+  date: string;
+}
+
 export interface PlayerProgressData {
   coins: number;
   unlockedVehicles: string[];
@@ -12,6 +22,7 @@ export interface PlayerProgressData {
   unlockedTracks: string[];
   selectedTrackId: string;
   highScores: Record<string, number>; // mode -> max score
+  leaderboard?: SavedLeaderboardEntry[];
   achievements: Record<string, { unlocked: boolean; unlockedAt?: string }>;
   dailyChallenge: {
     lastCompletedDate: string;

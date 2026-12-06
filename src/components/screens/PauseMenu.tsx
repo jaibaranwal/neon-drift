@@ -16,7 +16,7 @@ export const PauseMenu: React.FC<PauseMenuProps> = ({ onResume, onRestart }) => 
         <h2 className="text-3xl font-black font-orbitron neon-text-cyan tracking-widest">
           GAME PAUSED
         </h2>
-        <p className="text-xs font-mono text-cyan-300/70 uppercase">SYSTEM STANDBY</p>
+        <p className="text-xs font-mono text-cyan-300/70 uppercase">PRESS SPACE OR ESC TO RESUME</p>
 
         <div className="space-y-3 pt-4">
           <button

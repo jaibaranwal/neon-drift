@@ -79,9 +79,9 @@ export const GarageScreen: React.FC = () => {
   };
 
   return (
-    <div className="w-screen h-screen bg-[#05050d] text-white flex flex-col md:flex-row items-center justify-between relative overflow-hidden pt-16 p-6">
+    <div className="w-screen h-screen bg-[#05050d] text-white flex flex-col md:flex-row items-center justify-start md:justify-between relative overflow-y-auto pt-20 pb-6 px-4 md:px-6 gap-4">
       {/* 3D WebGL Car Preview Canvas (Left / Center) */}
-      <div className="w-full md:w-3/5 h-64 md:h-full relative rounded-2xl overflow-hidden glass-panel border border-cyan-500/30">
+      <div className="w-full md:w-3/5 h-56 sm:h-64 md:h-full shrink-0 relative rounded-2xl overflow-hidden glass-panel border border-cyan-500/30">
         <div ref={canvasRef} className="w-full h-full" />
         <div className="absolute top-4 left-4 font-orbitron text-xl font-bold text-cyan-400 tracking-wider">
           {activeCar.name}

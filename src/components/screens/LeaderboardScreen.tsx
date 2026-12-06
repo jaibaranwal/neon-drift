@@ -10,8 +10,8 @@ export const LeaderboardScreen: React.FC = () => {
   const filtered = leaderboard.filter((entry) => entry.mode === filterMode);
 
   return (
-    <div className="w-screen h-screen bg-[#05050d] text-white flex flex-col items-center justify-center relative overflow-hidden pt-16 p-6">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-950/30 via-black to-black pointer-events-none" />
+    <div className="w-screen h-screen bg-[#05050d] text-white flex flex-col items-center justify-start md:justify-center relative overflow-y-auto pt-20 pb-8 px-4 md:px-6">
+      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-950/30 via-black to-black pointer-events-none" />
 
       <div className="z-10 w-full max-w-2xl glass-panel p-6 rounded-2xl neon-border-purple bg-purple-950/30">
         <div className="flex justify-between items-center mb-6">
